@@ -40,7 +40,7 @@ const CARDS: Card[] = [
     title: 'American Sign Language Reader',
     gif: 'asl.gif',
     repo: 'mini-ASL-reader-ML-',
-    stack: ['Tech 1', 'Tech 2']
+    stack: ['Tech 1', 'Tech 2'],
   },
   {
     id: 'am-e',
@@ -54,47 +54,25 @@ const CARDS: Card[] = [
 
 const MAX_CHIPS = 4
 const CACHE_MS = 60 * 60 * 1000
-
 const SHOW_WHEN_VISIBLE = 0.2
 const BOTTOM_MARGIN = '12%'
 
-// =========================
-// GITHUB API
-// =========================
-
 async function getJson<T>(url: string): Promise<T> {
   const res = await fetch(url, {
-    headers: {
-      Accept: 'application/vnd.github+json',
-    },
+    headers: { Accept: 'application/vnd.github+json' },
   })
-
-  if (!res.ok) {
-    throw new Error(`GitHub answered ${res.status}`)
-  }
-
+  if (!res.ok) throw new Error(`GitHub answered ${res.status}`)
   return (await res.json()) as T
 }
-
-// =========================
-// FETCH TECH STACK
-// =========================
 
 async function fetchStack(repo: string): Promise<string[]> {
   const key = `am-stack:${GITHUB_USER}/${repo}`
 
   try {
     const raw = localStorage.getItem(key)
-
     if (raw) {
-      const cached = JSON.parse(raw) as {
-        t: number
-        stack: string[]
-      }
-
-      if (Date.now() - cached.t < CACHE_MS) {
-        return cached.stack
-      }
+      const cached = JSON.parse(raw) as { t: number; stack: string[] }
+      if (Date.now() - cached.t < CACHE_MS) return cached.stack
     }
   } catch {
     // Storage blocked or unreadable.
@@ -113,25 +91,15 @@ async function fetchStack(repo: string): Promise<string[]> {
     .map(([name]) => name)
 
   const unique = new Map<string, string>()
-
   for (const name of [...languages, ...(info.topics ?? [])]) {
-    const key = name.toLowerCase()
-
-    if (!unique.has(key)) {
-      unique.set(key, name)
-    }
+    const lower = name.toLowerCase()
+    if (!unique.has(lower)) unique.set(lower, name)
   }
 
   const stack = [...unique.values()].slice(0, MAX_CHIPS)
 
   try {
-    localStorage.setItem(
-      key,
-      JSON.stringify({
-        t: Date.now(),
-        stack,
-      }),
-    )
+    localStorage.setItem(key, JSON.stringify({ t: Date.now(), stack }))
   } catch {
     // Storage blocked. Continue without caching.
   }
@@ -139,41 +107,23 @@ async function fetchStack(repo: string): Promise<string[]> {
   return stack
 }
 
-// =========================
-// RENDER TECH STACK
-// =========================
-
 function renderStack(list: HTMLElement, items: string[]): void {
   list.replaceChildren(
     ...items.slice(0, MAX_CHIPS).map((name) => {
       const li = document.createElement('li')
-
       li.textContent = name
-
       return li
     }),
   )
 }
 
-// =========================
-// MORE ABOUT ME SECTION
-// =========================
-
 export function setmoreaboutme(): () => void {
-  const rootElement = document.querySelector<HTMLElement>('#moreAM')
+  const root = document.querySelector<HTMLElement>('#moreAM')
+  if (!root) throw new Error('Missing #moreAM element')
 
-  if (!rootElement) {
-    throw new Error('Missing #moreAM element')
-  }
-
-  const root = rootElement
   const base = import.meta.env.BASE_URL
 
-  // =========================
-  // CARD MARKUP
-  // =========================
-
-  const cardsHtml = CARDS.map(
+  root.innerHTML = CARDS.map(
     (card) => `
       <a
         class="am-card am-project-link"
@@ -182,118 +132,55 @@ export function setmoreaboutme(): () => void {
         aria-label="View ${card.title} project"
       >
         <div class="am-media">
-          <img
-            src="${base}gif/${card.gif}"
-            alt="${card.title}"
-            loading="lazy"
-          />
-
-          <span class="am-view-project">
-            View project
-
-            <span class="am-view-arrow" aria-hidden="true">
-              ↗
-            </span>
-          </span>
+          <img src="${base}gif/${card.gif}" alt="${card.title}" loading="lazy" />
+          <span class="am-view-project">more</span>
         </div>
-
         <div class="am-info">
           <h2>${card.title}</h2>
-
           <ul class="am-stack"></ul>
         </div>
       </a>
     `,
   ).join('')
 
-  const seeMoreHtml = `
-    <a
-      class="am-card am-more"
-      id="am-more"
-      href="${base}projects.html"
-    >
-      <span>See more</span>
-
-      <span class="am-more-arrow" aria-hidden="true">
-        →
-      </span>
-    </a>
-  `
-
-  root.innerHTML = cardsHtml + seeMoreHtml
-
-  // =========================
-  // GITHUB TECH STACK
-  // =========================
-
   let stopped = false
 
   for (const card of CARDS) {
-    const list = root.querySelector<HTMLElement>(
-      `#${card.id} .am-stack`,
-    )
-
+    const list = root.querySelector<HTMLElement>(`#${card.id} .am-stack`)
     if (!list) continue
 
-    // Display fallback chips immediately.
-    renderStack(list, card.stack)
+    renderStack(list, card.stack) // fallback chips
 
     if (!card.repo) continue
 
     fetchStack(card.repo)
       .then((stack) => {
-        if (!stopped && stack.length > 0) {
-          renderStack(list, stack)
-        }
+        if (!stopped && stack.length > 0) renderStack(list, stack)
       })
       .catch(() => {
-        // Offline or rate-limited.
-        // Keep the fallback chips.
+        // Offline or rate-limited: keep fallback chips.
       })
   }
 
-  // =========================
-  // ANIMATION AND SCROLL LOGIC
-  // =========================
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        entry.target.classList.toggle('visible', entry.isIntersecting)
+      })
+    },
+    {
+      threshold: SHOW_WHEN_VISIBLE,
+      rootMargin: `0px 0px -${BOTTOM_MARGIN} 0px`,
+    },
+  )
 
-  const cards = root.querySelectorAll<HTMLElement>('.am-card')
-  let observer: IntersectionObserver
-
-  function initObserver(): void {
-    observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible')
-          } else {
-            entry.target.classList.remove('visible')
-          }
-        })
-      },
-      {
-        threshold: SHOW_WHEN_VISIBLE,
-        rootMargin: `0px 0px -${BOTTOM_MARGIN} 0px`,
-      },
-    )
-
-    cards.forEach((card) => {
-      observer.observe(card)
-    })
-  }
-
-  initObserver()
-
-  // =========================
-  // CLEANUP
-  // =========================
+  root.querySelectorAll<HTMLElement>('.am-card').forEach((card) => {
+    observer.observe(card)
+  })
 
   return () => {
     stopped = true
-
-    if (observer) {
-      observer.disconnect()
-    }
-
+    observer.disconnect()
     root.replaceChildren()
   }
 }

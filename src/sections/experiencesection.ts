@@ -1,3 +1,4 @@
+
 interface ExperienceCard {
   id: string
   category: string
@@ -5,6 +6,15 @@ interface ExperienceCard {
   description: string
   detail: string
   period: string
+
+  // Individual grid positioning
+  position: {
+    column: string
+    row: string
+    width: string
+    minHeight: string
+  }
+
   InTransition: string
 }
 
@@ -13,22 +23,27 @@ const MY_EXPERIENCES: ExperienceCard[] = [
     id: 'exp-01',
     category: 'DEVELOPMENT & DESIGNING',
     title: 'ASIA PACIFIC COLLEGE - NAMFRELL BARMM FIRST PARLIAMENTARY ELECTION 2026',
-    description:
-      'Web Development & UI/UX Team ',
+    description: 'Web Development & UI/UX Team',
     detail:
-      'I was responsible for designing the whole UI of the App apk used in the election, and creating the header and footer of the official NAMFRELL-APC website. ',
+      'I was responsible for designing the whole UI of the App apk used in the election, and creating the header and footer of the official NAMFRELL-APC website.',
     period: 'FINISHED',
+
+    position: {
+      column: '1 / 5',
+      row: '1',
+      width: '100%',
+      minHeight: '280px',
+    },
+
     InTransition: 'opacity: 0; transform: translateX(150px);',
-  }
+  },
 ]
 
 const EXPERIENCE_THRESHOLD = 0.2
 const EXPERIENCE_BOTTOM_MARGIN = '12%'
 
 export function setExperienceSection(): () => void {
-  // =========================
   // SECTION INITIALIZATION
-  // =========================
 
   const rootElement = document.getElementById('experiencesection')
   const moreAMElement = document.getElementById('moreAM')
@@ -46,12 +61,9 @@ export function setExperienceSection(): () => void {
   const root: HTMLElement = rootElement
   const moreAM: HTMLElement = moreAMElement
 
-  // Maintain About Me -> Experience -> MoreAM.
-  moreAM.before(root)
+  moreAM.after(root)
 
-  // =========================
   // SECTION CONTENT
-  // =========================
 
   root.innerHTML = `
     <header class="experience-heading">
@@ -65,7 +77,17 @@ export function setExperienceSection(): () => void {
     <div class="experience-grid">
       ${MY_EXPERIENCES.map(
         (card) => `
-          <article class="experience-card" id="${card.id}" style="${card.InTransition}">
+          <article
+            class="experience-card"
+            id="${card.id}"
+            style="
+              ${card.InTransition}
+              grid-column: ${card.position.column};
+              grid-row: ${card.position.row};
+              width: ${card.position.width};
+              min-height: ${card.position.minHeight};
+            "
+          >
             <div class="experience-card-top">
               <span class="experience-category">
                 ${card.category}
@@ -91,9 +113,7 @@ export function setExperienceSection(): () => void {
     </div>
   `
 
-  // =========================
   // ANIMATION ELEMENTS
-  // =========================
 
   const heading = root.querySelector<HTMLElement>(
     '.experience-heading',
@@ -108,9 +128,7 @@ export function setExperienceSection(): () => void {
     ...Array.from(cards),
   ]
 
-  // =========================
   // INTERSECTION OBSERVER
-  // =========================
 
   let observer: IntersectionObserver
 
@@ -138,14 +156,13 @@ export function setExperienceSection(): () => void {
 
   initObserver()
 
-  // =========================
   // CLEANUP
-  // =========================
 
   return () => {
     if (observer) {
       observer.disconnect()
     }
+
     root.replaceChildren()
   }
 }

@@ -6,7 +6,7 @@ export async function setupDivScrollAnimation(): Promise<void> {
 
   root.innerHTML = `
     <div class="scroll-fade-in">
-      <p style="font-size: 1.5rem; color: rgba(255, 255, 255, 0.8);">i'm here</p>
+      <p style="font-size: 1.5rem; color: rgba(255, 255, 255, 0.8);">dito ako scroll animation</p>
     </div>
   `
 

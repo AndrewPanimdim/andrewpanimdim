@@ -9,50 +9,240 @@
       "email": "earlandrew0423@gmail.com"
     },
 
+
+
+
     "facts": [  
-        { "id": 1, "fact": "I am a BSCS Cyber Forensics Student at NU-APC" }, 
-        { "id": 2, "fact": "I am currently a Second Year College Student" },
+
+        { "id": 1, "fact": "I am a Bachelor of Science in Computer Science student specializing in Cybersecurity and Forensics" }, 
+        { "id": 2, "fact": "I am currently a Second Year College Student at Nu-APC" },
         {"id": 3, "fact": "I love playing basketball" }
+
+    ],
+
+
+
+
+    "cv": {
+
+      "me":"Earl Andrew C. Panimdim",
+    
+
+
+
+      "socials": {
+
+        "github": "https://github.com/AndrewPanimdim",
+
+        "linkedin": "https://www.linkedin.com/in/andrewpanimdim/",
+
+        "instagram": "https://www.instagram.com/"
+
+      },
+
+
+
+
+      "summary": "a Computer Science student specializing in Cybersecurity and Forensics, aspiring to persue a career in the Cybersecurity field and to be an AI and ML Engineer. Skilled in Object Oriented Programming, with personal projects and volunteering expereince in website development",
+      
+
+
+
+
+      "education": {
+
+        "undergraduate": {
+
+          "school":"National University - Asia Pacific College",
+          "time":"2025-present",
+          "achievements":{
+
+            "honor":"Honor student 2025-2026",
+            "GWA-YEAR1":"3.43"
+          
+          }
+          
+        },
+        
+        "junior-high-school":{
+
+          "school":"National University - Asia Pacific College",
+          "time":"2023-2025",
+          "achievements":{
+
+            "honor":"with High Honors",
+            "GWA":"93.45",
+            "awards":"1st Runner-up SHS SoCIT Bootcamp(2025)"
+            
+          }
+
+        }
+ 
+      },
+
+
+      "projects": [
+
+        {
+
+          "id":1,
+          "title":"APC-BARMM Parliamentary Election 2026",
+          "description":"UI/UX & Web Development Team",
+          "skills-used":[
+
+            "Created the UI/UX of the App APK used in the election, using wireframes in Figma as part of the UI/UX team.",
+            
+            "built and added onclick functions in header and footer components of the election web platform as part of the web development team, and contributed in the web team repository."
+
+          ],
+
+          "link": "https://namfrel-barmm2026.apc.edu.ph/"
+
+        },
+
+        
+        {
+
+          "id":2,
+          "title":"Practice Website",
+          "description":"a hard coded side project to learn and experiment Javascript and CSS during my first year college",
+          "skills-used": [
+
+            "github",
+
+            "git",
+
+            "Vanilla JavaScript",
+
+            "CSS",
+
+            "HTML",
+
+            "file structuring",
+
+            "deployment"
+
+          ]
+          
+        },
+
+        
+        {
+
+          "id":3,
+          "title":"College Portfolio Website",
+          "description":"a side project to experiment and apply concepts i've learned and currently learning",
+          "skills-used":{
+
+            "stack":[
+
+              "Python", "TypeScript", "CSS", "HTML"
+
+            ],
+
+            "tools/softwares-used": {
+
+              "version-control": ["Github", "Git"],
+
+              "deployment":["Vercel", "Github pages"],
+
+              "IDE":"Visual Studio Code"
+
+            },
+
+            "Backend":{
+
+              "APIs":{
+
+                "personal-API":"https://andrewpanimdim.vercel.app.api",
+
+                "github-API":"https://api.github.com"
+              }
+              
+
+            },
+            
+            
+            "Frontend":[
+
+              "Mobile Responsiveness"
+
+            ]
+
+          }
+
+
+
+
+        },
+
+        
+
+        
+        {
+
+          "id":4,
+          "title":"",
+          "description":"",
+          "skills-used":""
+          
+        }
+
+
+
+
+
+      ],
+
+
+
+
+      "skills": {
+
+        "languages": [
+
+          "Python", "JavaScript", "CSS", "SQL", "TypeScript"
+
         ],
 
-    "skills": [
-      { "name": "Python", "level": "intermediate", "category": "backend" },
-      { "name": "JavaScript", "level": "intermediate", "category": "frontend" },
-      { "name": "HTML/CSS", "level": "intermediate", "category": "frontend" }
-    ],
-    "projects": [
-      {
-        "id": 1,
-        "title": "andrew's practice website",
-        "description": "i created this practice website during my early first year as a side project to practice mainly Javascript, html, and CSS.",
-        "tags": ["CSS", "Javascript", "HTML", "github", "git"],
-        "url": "https://andrewspracticewebsite.vercel.app/"
-      },
-      {
-        "id": 2,
-        "title": "NRoutes",
-        "description": "a little project for my Data Structures and Algorithms subject that aims to help delivery riders find the best order of delivery stops",
-        "tags": ["haversine", "leafleet maps", "Brute Force algorithm", "Nearest Neighbor algorithm ", "2 opt improvement algorithm", "python", "javascript"],
-        "url": "https://nroutes.onrender.com/"
-      }, 
-      {
-        "id": 3,
-        "title": "chat-cache",
-        "description": "a little chatting application that relies on caching for saving its conversation details, mainly inspired by chatkool",
-        "tags": ["javascript","HTML", "CSS"],
-        "url": "https://chat-k25f.onrender.com/"
-      }, 
-      {
-        "id": "4",
-        "title": "American Sign Language Reader ",
-        "description": "an asl Machine Learning practice project reader that uses mediapipe hand landmarks for its hand tracking", 
-        "tags" : ["python", "mediapipe", "JSON"],
-        "url": "https://github.com/AndrewPanimdim/mini-ASL-reader-ML-"
-      }
-    ],
-    "socials": {
-      "github": "https://github.com/AndrewPanimdim",
-      "linkedin": "https://www.linkedin.com/in/andrewpanimdim/",
-      "instagram": "https://www.instagram.com/"
+        "soft-skills": [
+
+          "Problem-Solving", "Adaptability", "Collaboration", "Communication"
+
+        ],
+
+        "awards": []
+
+
+      } 
+    
     }
+
   }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

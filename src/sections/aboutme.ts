@@ -74,6 +74,9 @@ export function setupAboutMe(): () => void {
     return () => {}
   }
 
+  const hello = document.querySelector<HTMLElement>('#hello')
+  hello?.after(about)
+
   const el: HTMLElement = about
   el.style.visibility = 'hidden'
 

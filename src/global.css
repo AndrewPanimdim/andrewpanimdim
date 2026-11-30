@@ -35,6 +35,8 @@ body::-webkit-scrollbar {
 
 
 
+
+
 body {
 
   font-family: 'Barlow Condensed', sans-serif;
@@ -68,53 +70,7 @@ main {
 
 }
 
-#hello {
-  position: absolute;
-  top: 8%;
-  font-size: clamp(5.7rem, calc(3.3rem + 0.5vw), 0.2rem);
-  
-  /* Initial hidden state */
-  opacity: 0;
-  transform: translateY(-25px);
-  
-  /* Smooth transition for both appearing and resetting */
-  transition: opacity 1.5s cubic-bezier(0.2, 0.8, 0.2, 1),
-              transform 1.5s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
 
-#hello.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-
-
-
-#aboutme {
-
-  position: absolute;
-
-  top: 11%;
-
-  font-size: clamp(1.2rem, calc(4.3rem + 1vw), 1.2rem);
-
-  animation: slidetotop 1s ease-in-out;
-
-  color: #767575;
-
-}
-
-#aboutme.slide-out {
-
-  animation: fadefrombottom 0.6s ease-out reverse both;
-
-}
-
-#aboutme.slide-in {
-
-  animation: fadefrombottom 0.8s ease-out both;
-
-}
 
 #float {
 
@@ -182,6 +138,15 @@ main {
    Built by githubbadge.ts
 
    ========================= */
+
+#github-avatar {
+  width: 10%;
+  height: 10%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+
 
 .gh-badge {
 
@@ -701,30 +666,6 @@ main {
     min-height: 100svh;
   }
 
-  #hello {
-    position: absolute;
-
-    top: 25svh;
-    left: 0;
-    right: 0;
-
-    width: 100%;
-    text-align: center;
-
-    font-size: clamp(2.9rem, 10vw, 4.5rem);
-  }
-
-  #aboutme {
-    position: absolute;
-
-    top: 33svh;
-    left: 5%;
-
-    width: 90%;
-    text-align: center;
-
-    font-size: clamp(1rem, 3.8vw, 1.4rem);
-  }
   #cursertrack,
   .gh-badge {
     display: none;

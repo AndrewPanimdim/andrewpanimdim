@@ -7,7 +7,7 @@
   top: auto;
   left: auto;
   right: auto;
-  width: min(90%, 1100px);
+  width: min(90%, 3000vw);
   margin: clamp(60px, 14vh, 140px) auto 0;
   display: flex;
   flex-direction: column;
@@ -64,9 +64,8 @@
 
 .experience-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 18px;
-  width: 100%;
 }
 
 /* =====================================================
@@ -213,14 +212,14 @@
   }
 
 
-  .experience-grid {
+ .experience-grid {
     grid-template-columns: 1fr;
-    gap: 12px;
   }
 
   .experience-card {
-    min-height: auto;
-    padding: 24px;
+    grid-column: 1 !important;
+    grid-row: auto !important;
+    width: 100% !important;
   }
 
   .experience-card-top {

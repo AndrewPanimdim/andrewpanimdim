@@ -15,14 +15,15 @@ const NAV_SECTIONS: NavSection[] = [
     className: 'tn-about',
   },
   {
-    label: 'EXPERIENCE',
-    target: 'experiencesection',
-    className: 'tn-experience',
-  },
-  {
     label: 'PROJECTS',
     target: 'moreAM',
     className: 'tn-projects',
+  },
+  
+  {
+    label: 'EXPERIENCE',
+    target: 'experiencesection',
+    className: 'tn-experience',
   },
   {
     label: 'DOCS',

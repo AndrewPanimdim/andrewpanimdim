@@ -1,16 +1,16 @@
-import '../css/divscrollanimation.css'
 
-export async function setupDivScrollAnimation(): Promise<void> {
-  const root = document.querySelector<HTMLElement>('#name')
-  if (!root) throw new Error('Missing #name element')
+
+export async function setBuiltof(): Promise<void> {
+  const root = document.querySelector<HTMLElement>('#builtof')
+  if (!root) throw new Error('Missing #builtof element')
 
   root.innerHTML = `
-    <div class="scroll-fade-in">
-      <p style="font-size: 1.5rem; color: rgba(255, 255, 255, 0.8);">i'm here</p>
+    <div class="built-of">
+      <p style=" position: aboslute; font-size: 1.5rem; color: rgba(255, 255, 255, 0.8);"dito ako pakyu ka</p>
     </div>
   `
 
-  const target = root.querySelector('.scroll-fade-in')
+  const target = root.querySelector('.built-of')
   if (!target) return
 
   const observer = new IntersectionObserver(

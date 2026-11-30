@@ -9,12 +9,21 @@
   right: auto;
 
   width: min(100%, 1100px);
-
   margin: 110vh auto 0;
 
-  padding: 0 0 0;
-
+  padding: 0;
   box-sizing: border-box;
+}
+
+/* =====================================================
+   ABOUT ME LAYOUT
+   ===================================================== */
+
+.aboutme-layout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 24px;
 }
 
 /* =====================================================
@@ -23,14 +32,14 @@
 
 .aboutme-heading {
   max-width: 600px;
-  margin-bottom: 42px;
+  margin-bottom: 0;
 
   opacity: 0;
-  transform: translateY(45px);
+  transform: translateX(-160px);
 
   transition:
     opacity 0.8s ease-out,
-    transform 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+    transform 3s cubic-bezier(0.2, 0.8, 0.2, 1);
 
   will-change: opacity, transform;
 }
@@ -40,15 +49,11 @@
   transform: translateY(0);
 }
 
-
 .aboutme-heading h1 {
   margin: 0;
-
   color: #fff;
 
-
   font-family: 'Barlow Condensed', sans-serif;
-
   font-size: clamp(48px, 8vw, 90px);
   font-weight: 800;
 
@@ -71,9 +76,7 @@
 
 .aboutme-grid {
   display: grid;
-
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 18px;
 }
 
@@ -88,7 +91,9 @@
 
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
 
   padding: clamp(22px, 3vw, 36px);
 
@@ -96,20 +101,18 @@
 
   border-radius: 24px;
 
-  background: rgba(255, 255, 255, 0.045);
-
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0);
+  border: 1px solid rgba(255, 255, 255, 0);
 
   transition:
-    opacity 0.8s ease-out,
-    transform 1s cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 1.2s ease-out,
+    transform 1.9s cubic-bezier(0.2, 0.8, 0.2, 1),
     background 0.3s ease,
     border-color 0.3s ease;
 
   will-change: opacity, transform;
 
   color: #fff;
-
   box-sizing: border-box;
 }
 
@@ -122,67 +125,34 @@
 
 /* Hover */
 
-.aboutme-card:hover {
+/*.aboutme-card:hover {
   background: rgba(255, 255, 255, 0.075);
-
   border-color: rgba(255, 255, 255, 0.22);
-}
+}*/
 
 /* =====================================================
    CARD CONTENT
    ===================================================== */
 
-.aboutme-card-number {
-  margin-bottom: 16px;
-
-  color: #858585;
-
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-}
-
-.aboutme-card h2 {
-  margin: 0 0 12px;
-
-  color: #fff;
-
-  font-size: clamp(1.4rem, 2vw, 2rem);
-  font-weight: 600;
-}
-
-.aboutme-card p {
-  max-width: 440px;
-
-  margin: 0;
-
-  color: rgba(255, 255, 255, 0.58);
-
-  font-size: 1rem;
-  line-height: 1.7;
-}
-
 .aboutme-description {
-  margin-bottom: 12px !important;
+  margin: 0 !important;
 }
 
-.aboutme-detail {
-  color: rgba(255, 255, 255, 0.4) !important;
-}
-
+/* =====================================================
+   CARD HOVER
+   ===================================================== */
 
 @media (hover: hover) {
+  
+  /*
   .aboutme-card:hover {
     background: rgba(255, 255, 255, 0.055);
-
     border-color: rgba(255, 255, 255, 0.22);
 
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
-
     transform: translateY(-4px);
-  }
+  }*/
 }
-
 
 /* =====================================================
    RESPONSIVE
@@ -199,23 +169,18 @@
     top: auto;
 
     width: calc(100% - 32px);
-
     margin: 105svh auto 0;
 
     padding-bottom: 0;
   }
 
-  .aboutme-grid {
+  .aboutme-layout {
     grid-template-columns: 1fr;
-    gap: 14px;
-  }
-
-  .aboutme-card {
-    min-height: 200px;
+    gap: 24px;
   }
 
   .aboutme-heading {
-    margin-bottom: 28px;
+    margin-bottom: 0;
   }
 
   .aboutme-heading h1 {
@@ -224,6 +189,16 @@
 
   .aboutme-heading p {
     font-size: 1rem;
+  }
+
+  .aboutme-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .aboutme-card {
+    grid-column: 1 !important;
+    grid-row: auto !important;
+    width: 100% !important;
   }
 }
 
@@ -238,4 +213,9 @@
     transform: none;
     transition: none;
   }
+}
+
+
+.aboutme-below {
+  grid-column: 1 / -1;
 }

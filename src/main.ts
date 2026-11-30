@@ -4,6 +4,7 @@ import './css/aboutmesections.css'
 import './css/experience.css'
 import './css/moream.css'
 import './css/projectssection.css'
+import './css/home.css'
 
 import { setupAboutMe } from './sections/aboutme.ts'
 import { setupFloat } from './sections/float.ts'
@@ -17,6 +18,10 @@ import { setAboutMeSection } from './sections/aboutmesection.ts'
 import { setExperienceSection } from './sections/experiencesection.ts'
 import { setmoreaboutme } from './sections/moreAM.ts'
 import { setupDivScrollAnimation } from './sections/backgroundanimationscroll.ts'
+
+import { setBuiltof } from './sections/builtof.ts'
+import { setupGitHubprofile } from './sections/github.ts';
+
 
 // =========================
 // APPLICATION INITIALIZATION
@@ -37,16 +42,21 @@ app.innerHTML = `
     <h1 id="hello">Hello, World</h1>
 
     <div id="aboutme"></div>
+  
+    <div id="built-of"> built</div>
+
+    <div id="github"></div>
 
     <section id="aboutMeSection"></section>
 
-    <section id="experiencesection"></section>
-
     <section id="moreAM"></section>
+
+    <section id="experiencesection"></section>
 
     <div id="name"></div>
 
     <div id="float" class="liquid-glass">float</div>
+
 
     <div id="weight">weight</div>
   </main>
@@ -62,6 +72,9 @@ setupAboutMe()
 
 initCurserTrack()
 
+//setupGitHubprofile(); on hold muna tong github profile fetching component
+
+
 // Initialize navbar and retain its cleanup function.
 const cleanupTopNav = initTopNav()
 
@@ -73,8 +86,9 @@ initScrollDelay()
 // =========================
 
 setAboutMeSection()
-setExperienceSection()
 setmoreaboutme()
+setExperienceSection()
+
 
 // =========================
 // OTHER COMPONENTS
@@ -82,6 +96,9 @@ setmoreaboutme()
 
 initGithubBadge()
 setupDivScrollAnimation()
+
+setBuiltof()
+
 
 // =========================
 // VITE HOT MODULE REPLACEMENT
@@ -92,3 +109,4 @@ if (import.meta.hot) {
     cleanupTopNav()
   })
 }
+

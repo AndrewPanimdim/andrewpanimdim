@@ -1,6 +1,6 @@
 import { scrambleText } from 'andrewpanimdim'
 
-const SCRAMBLE_TO = "Hello, I'm Andrew"
+const SCRAMBLE_TO = "Meet Andrew."
 const SCRAMBLE_DELAY = 2300 // Time to wait after entering view before scrambling
 const SHOW_WHEN_VISIBLE = 0.2
 const BOTTOM_MARGIN = '30%' // Increase this (e.g. 40% or 50%) to make it start disappearing sooner
