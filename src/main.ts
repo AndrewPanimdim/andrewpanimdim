@@ -20,7 +20,6 @@ import { setmoreaboutme } from './sections/moreAM.ts'
 import { setupDivScrollAnimation } from './sections/backgroundanimationscroll.ts'
 
 import { setBuiltof } from './sections/builtof.ts'
-import { setupGitHubprofile } from './sections/github.ts';
 
 
 // =========================

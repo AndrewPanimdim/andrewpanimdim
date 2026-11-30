@@ -132,45 +132,24 @@
           "id":3,
           "title":"College Portfolio Website",
           "description":"a side project to experiment and apply concepts i've learned and currently learning",
-          "skills-used":{
+          "skills-used":[
 
-            "stack":[
+            "Created and implemented a personal API in both portfolio website and curriculum vitae.",
 
-              "Python", "TypeScript", "CSS", "HTML"
+            "Used vercel for both deploying the portfolio website and hosting the API",
 
-            ],
+            "created the portfolio website to be responsive",
 
-            "tools/softwares-used": {
+            "Typescript",
 
-              "version-control": ["Github", "Git"],
+            "HTML",
 
-              "deployment":["Vercel", "Github pages"],
+            "CSS",
 
-              "IDE":"Visual Studio Code"
+            "Python"
 
-            },
 
-            "Backend":{
-
-              "APIs":{
-
-                "personal-API":"https://andrewpanimdim.vercel.app.api",
-
-                "github-API":"https://api.github.com"
-              }
-              
-
-            },
-            
-            
-            "Frontend":[
-
-              "Mobile Responsiveness"
-
-            ]
-
-          }
-
+          ]
 
 
 
