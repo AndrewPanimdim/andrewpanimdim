@@ -22,7 +22,7 @@ import { initScrollDelay } from './sections/scrolldelay.ts'
 
 import { setAboutMeSection } from './sections/aboutmesection.ts'
 //import { setExperienceSection } from './sections/experiencesection.ts'
-import { setmoreaboutme, setmoreaboutmeinfo  } from './sections/moreAM.ts'
+import { setmoreaboutme, setmoreaboutmeinfo } from './sections/moreAM.ts' //setmoreaboutmesubinfo 
 //import { setupDivScrollAnimation } from './sections/backgroundanimationscroll.ts'
 
 //import { setBuiltof } from './sections/builtof.ts'
@@ -76,7 +76,13 @@ app.innerHTML = `
 
 
 
-      <section id="moream-info"></section>
+      <div id="moream-heading">
+
+        <section id="moream-info"></section>
+
+        <section id="moream-subinfo"></section>
+
+      </div>
 
       <section id="moreAM"></section>
 
@@ -134,8 +140,9 @@ initScrollDelay()
 // =========================
 
 setAboutMeSection()
-setmoreaboutme()
 setmoreaboutmeinfo()
+//setmoreaboutmesubinfo()
+const cleanupMoreAM = setmoreaboutme()
 
 //setExperienceSection()
 //setupFlower()
@@ -162,5 +169,6 @@ initGithubBadge()
 if (import.meta.hot) {
   import.meta.hot.dispose(() => {
     cleanupTopNav()
+    cleanupMoreAM()
   })
 }

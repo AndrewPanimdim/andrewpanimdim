@@ -1,32 +1,81 @@
+
 /* MORE ABOUT ME — Desktop = collage, Tablet = 2 columns, Phone = 1 column */
+
+/* =====================================================
+   MORE ABOUT ME HEADING
+   ===================================================== */
+
+#moream-heading {
+  position: relative;
+  top: 80vh;
+  z-index: 12;
+
+  width: fit-content;
+  margin-bottom: 15vh;
+
+  transform: translateX(20vw);
+  transition: transform 2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+#moream-heading.visible {
+  transform: translateX(0);
+}
+
+/* Main info */
 
 #moream-info {
   position: relative;
-  top: 60vh;
-  z-index: 2;
-  margin-bottom: 15vh ;
+  width: fit-content;
+
   opacity: 0;
   font-size: 1.2rem;
-  transform: translateX(20vw);
-  transition:
-    opacity 1s ease-out,
-    transform 2s cubic-bezier(0.2, 0.8, 0.2, 1);
-  
+
+  transition: opacity 1s ease-out;
 }
 
 #moream-info.visible {
   opacity: 1;
+}
+
+/* Secondary info */
+
+#moream-subinfo {
+  position: absolute;
+  width: fit-content;
+  
+  top: 70vh;
+
+  font-size: 1.2rem;
+
+  z-index: 9999;
+
+  opacity: 0;
+
+  transform: translateX(-200px);
+
+  transition: 1s ease-out;
+}
+
+#moream-subinfo.visible {
+  opacity: 1;
   transform: translateX(0);
 }
 
-#moreAM {
+/* =====================================================
+   PROJECT CONTAINER
+   ===================================================== */
 
-  top: 110vh;
+#moreAM {
+  z-index: 15;
+  top: 70vh;
   --am-offset: clamp(24px, 4vw, 80px);
+
   position: relative;
   width: 74%;
+
   margin: clamp(60px, 14vh, 140px) auto 0;
   aspect-ratio: 5 / 4;
+
   box-sizing: border-box;
   margin-top: 20%;
 }
@@ -37,35 +86,34 @@
   position: absolute;
   padding: clamp(8px, 1vw, 12px);
   border-radius: clamp(18px, 2vw, 28px);
-  background: rgba(255, 255, 255, 0);
+
+  background: rgba(255, 255, 255, 0.095);
   border: 1px solid rgba(255, 255, 255, 0);
+
   opacity: 0;
   transform: translateY(40px);
+
   transition:
     opacity 1s ease-out,
     transform 2s cubic-bezier(0.2, 0.8, 0.2, 1);
+
   will-change: opacity, transform;
   box-sizing: border-box;
-  pointer-events: none
-  
+  pointer-events: none;
 }
-
-
-
 
 .am-card.visible {
   opacity: 1;
   transform: translateY(0);
-   pointer-events: auto;
-  
+  pointer-events: auto;
 }
 
 /* Desktop collage positioning */
 
 /* Smooth hover transition */
+
 .am-card {
-  transition:1s;
-  
+  transition: 1s;
 }
 
 .am-card:hover {
@@ -75,10 +123,12 @@
 }
 
 #am-a {
-  top: 0;
-  left: 0;
-  width: 62%;
+  top: 12%;
+  left: 0%;
+  width: 45%;
   transform: translateX(-120px);
+  
+  margin-top: var(--am-offset);
 }
 
 #am-a.visible,
@@ -90,33 +140,33 @@
 }
 
 #am-b {
-  top: 50%;
-  right: 0;
+  top: 10%;
+  right: -5%;
   width: 45%;
   margin-top: var(--am-offset);
-  transform: translateX(120px);
+  transform: translateY(120px);
 }
 
 #am-c {
-  top: 125%;
-  right:10%;
-  width: 45%;
+  top: 60%;
+  right: -10%;
+  width: 40%;
   margin-top: var(--am-offset);
   transform: translateX(120px);
 }
 
 #am-d {
-  top: 65%;
-  left: 0;
-  width: 50%;
+  top: 55%;
+  left: -12%;
+  width: 35%;
   margin-top: var(--am-offset);
   transform: translateX(-120px);
 }
 
 #am-e {
-  top: 145%;
-  left: 2%;
-  width: 30%;
+  top: 55%;
+  left: 30%;
+  width: 35%;
   margin-top: var(--am-offset);
 }
 
@@ -174,6 +224,7 @@
   width: 100%;
   height: auto;
   user-select: none;
+
   transition: transform 400ms cubic-bezier(0.2, 0.7, 0.3, 1);
   will-change: transform;
 }
@@ -204,22 +255,30 @@
   position: absolute;
   right: 14px;
   bottom: 14px;
+
   display: flex;
   align-items: center;
   gap: 6px;
+
   padding: 7px 11px;
   border-radius: 30px;
+
   color: white;
   background: rgba(20, 20, 20, 0.65);
+
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
+
   font-size: 11px;
   font-weight: 500;
+
   opacity: 0;
   transform: translateY(7px);
+
   transition:
     opacity 250ms ease,
     transform 250ms ease;
+
   pointer-events: none;
 }
 
@@ -229,17 +288,12 @@
   transform: translateY(0);
 }
 
-
-
-
-
-
-
 /* =====================================================
    TABLET AND MOBILE — NORMAL GRID
    ===================================================== */
 
 @media (max-width: 668px) {
+
   #projects-scene {
     height: auto;
     view-timeline-name: none;
@@ -255,12 +309,31 @@
     display: none;
   }
 
-  #moream-info {
+  /* Heading */
+
+  #moream-heading {
     position: relative;
     top: auto;
     left: auto;
+
     width: 90%;
     margin: 0 auto;
+
+    transform: none;
+  }
+
+  #moream-heading.visible {
+    transform: none;
+  }
+
+  #moream-info,
+  #moream-subinfo {
+    position: relative;
+    width: 100%;
+  }
+
+  #moream-subinfo {
+    margin-top: 8px;
   }
 
   #projects-viewport {
@@ -269,6 +342,8 @@
     height: auto;
     overflow: visible;
   }
+
+  /* Project cards */
 
   #moreAM {
     position: relative;
@@ -325,6 +400,7 @@
 }
 
 @media (max-width: 480px) {
+
   #moreAM {
     width: min(88%, 400px);
     grid-template-columns: 1fr;
@@ -336,6 +412,7 @@
 /* Small phone */
 
 @media (max-width: 360px) {
+
   #moreAM {
     width: 92%;
     gap: 16px;
@@ -358,6 +435,7 @@
 /* Touch devices */
 
 @media (hover: none) {
+
   .am-view-project {
     opacity: 1;
     transform: none;
@@ -367,9 +445,11 @@
 /* Accessibility */
 
 @media (prefers-reduced-motion: reduce) {
+
   .am-card,
   .am-project-link .am-media img,
-  .am-view-project {
+  .am-view-project,
+  #moream-heading {
     transition: none !important;
     transform: none !important;
   }
