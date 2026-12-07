@@ -146,7 +146,7 @@ export function setmoreaboutmeinfo(): void {
 
   rootinfo.innerHTML = `
     <p>
-      I am an aspiring AI and ML Engineer, and I enjoy building softwares.
+      I am aspiring to persue a career in Cybersecurity, Software Development and AI, 
     </p>
   `
 }
@@ -157,7 +157,7 @@ export function setmoreaboutmesubinfo(): void {
   if (!rootinfo) throw new Error('Missing #moream-subinfo element')
 
   rootinfo.innerHTML = `
-    <p>a few of my works.</p>
+    <p>I enjoy building softwares.</p>
   `
 }
 

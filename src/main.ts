@@ -22,7 +22,7 @@ import { initScrollDelay } from './sections/scrolldelay.ts'
 
 import { setAboutMeSection } from './sections/aboutmesection.ts'
 //import { setExperienceSection } from './sections/experiencesection.ts'
-import { setmoreaboutme, setmoreaboutmeinfo } from './sections/moreAM.ts' //setmoreaboutmesubinfo 
+import { setmoreaboutme, setmoreaboutmeinfo, setmoreaboutmesubinfo } from './sections/moreAM.ts' //setmoreaboutmesubinfo 
 //import { setupDivScrollAnimation } from './sections/backgroundanimationscroll.ts'
 
 //import { setBuiltof } from './sections/builtof.ts'
@@ -141,7 +141,7 @@ initScrollDelay()
 
 setAboutMeSection()
 setmoreaboutmeinfo()
-//setmoreaboutmesubinfo()
+setmoreaboutmesubinfo()
 const cleanupMoreAM = setmoreaboutme()
 
 //setExperienceSection()

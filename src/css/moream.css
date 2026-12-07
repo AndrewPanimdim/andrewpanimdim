@@ -43,10 +43,13 @@
   position: absolute;
   width: fit-content;
   
-  top: 70vh;
+  
+
+  top: 290vh;
 
   font-size: 1.2rem;
 
+  
   z-index: 9999;
 
   opacity: 0;
@@ -124,8 +127,8 @@
 
 #am-a {
   top: 12%;
-  left: 0%;
-  width: 45%;
+  left: -10%;
+  width: 61%;
   transform: translateX(-120px);
   
   margin-top: var(--am-offset);
@@ -148,25 +151,25 @@
 }
 
 #am-c {
-  top: 60%;
+  top: 62%;
   right: -10%;
-  width: 40%;
+  width: 58%;
   margin-top: var(--am-offset);
   transform: translateX(120px);
 }
 
 #am-d {
-  top: 55%;
-  left: -12%;
+  top: 68%;
+  left: 7%;
   width: 35%;
   margin-top: var(--am-offset);
   transform: translateX(-120px);
 }
 
 #am-e {
-  top: 55%;
-  left: 30%;
-  width: 35%;
+  top: 124%;
+  left: 60%;
+  width: 45%;
   margin-top: var(--am-offset);
 }
 
