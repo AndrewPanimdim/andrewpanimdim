@@ -3,7 +3,7 @@
    ===================================================== */
 
 #nonmainnav {
-  --nav-height: 52px;
+  --nav-height: 45px;
   --nav-radius: 999px;
 
   position: fixed;

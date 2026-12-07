@@ -14,8 +14,8 @@
 
     "facts": [  
 
-        { "id": 1, "fact": "I am a Bachelor of Science in Computer Science student specializing in Cybersecurity and Forensics" }, 
-        { "id": 2, "fact": "I am currently a Second Year College Student at Nu-APC" },
+        { "id": 1, "fact": "I am a BS Computer Science student" }, 
+        { "id": 2, "fact": "I am currently a Second Year College Student at NU-APC" },
         {"id": 3, "fact": "I love playing basketball" }
 
     ],
@@ -36,10 +36,16 @@
 
         "linkedin": "https://www.linkedin.com/in/andrewpanimdim/",
 
-        "instagram": "https://www.instagram.com/"
+        "instagram": "https://www.instagram.com/",
+
+        "number":"09954246452",
+
+        "email":"earlandrew0423@gmail.com"
 
       },
 
+
+      "address":"3652 General Luna St. Brgy. Bangkal Makati City, Philippines",
 
 
 
@@ -100,67 +106,13 @@
 
         },
 
+          
+        
+
         
         {
 
           "id":2,
-          "title":"Practice Website",
-          "description":"a hard coded side project to learn and experiment Javascript and CSS during my first year college",
-          "skills-used": [
-
-            "github",
-
-            "git",
-
-            "Vanilla JavaScript",
-
-            "CSS",
-
-            "HTML",
-
-            "file structuring",
-
-            "deployment"
-
-          ]
-          
-        },
-
-        
-        {
-
-          "id":3,
-          "title":"College Portfolio Website",
-          "description":"a side project to experiment and apply concepts i've learned and currently learning",
-          "skills-used":[
-
-            "Created and implemented a personal API in both portfolio website and curriculum vitae.",
-
-            "Used vercel for both deploying the portfolio website and hosting the API",
-
-            "created the portfolio website to be responsive",
-
-            "Typescript",
-
-            "HTML",
-
-            "CSS",
-
-            "Python"
-
-
-          ]
-
-
-
-        },
-
-        
-
-        
-        {
-
-          "id":4,
           "title":"",
           "description":"",
           "skills-used":""

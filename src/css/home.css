@@ -2,21 +2,30 @@
 #hello {
   position: absolute;
   top: 2%;
-  left:3%;
+  left: 3%;
   font-size: clamp(5rem, 9vw, 10.7rem);
+  font-family: "bungee", sans-serif;
 
-  /* Initial hidden state */
+  color: black;
+  /*League Gothic*/
+
   opacity: 0;
-  transform: translateY(-150px);
+  transform: translateY(-30px);
+
+  transition:
+    opacity 0.5s ease,
+    transform 0.5s ease;
+
+  will-change: opacity, transform;
+
   
-  /* Smooth transition for both appearing and resetting */
-  transition: opacity 1.5s cubic-bezier(0.2, 0.8, 0.2, 1),
-              transform 2s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 #hello.visible {
   opacity: 1;
   transform: translateY(0);
+
+
 }
 
 
@@ -26,15 +35,17 @@
 
   top: 9%;
 
-  left:4%;
 
-  font-size: clamp(1rem, 0.1vw, 1.8rem);
+  font-size: clamp(1.2rem, 0.1vw, 1.8rem);
   
   animation: slidetotop 1s ease-in-out;
 
   color: #767575;
 
 }
+
+
+
 
 #aboutme.slide-out {
 
@@ -65,7 +76,7 @@
     width: 100%;
     text-align: center;
 
-    font-size: clamp(3.5rem, 9vw, 6rem); /* changed */
+    font-size: clamp(1.5rem, 9vw, 6rem); /* changed */
   }
 
   #aboutme {

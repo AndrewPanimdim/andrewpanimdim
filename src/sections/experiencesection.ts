@@ -65,8 +65,9 @@ export function setExperienceSection(): () => void {
 
   // SECTION CONTENT
 
-  root.innerHTML = `
-    <header class="experience-heading">
+/*
+
+<header class="experience-heading">
       <h1 id="experienceheading">EXPERIENCE</h1>
 
       <p>
@@ -74,6 +75,12 @@ export function setExperienceSection(): () => void {
       </p>
     </header>
 
+*/
+
+
+
+  root.innerHTML = `
+    
     <div class="experience-grid">
       ${MY_EXPERIENCES.map(
         (card) => `

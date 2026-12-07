@@ -1,3 +1,11 @@
+
+import { IMAGES, createImage } from './images'
+import { initParallaxImages } from './parallax'
+
+// =========================
+// ABOUT CARD INTERFACE
+// =========================
+
 interface AboutCard {
   id: string
   title: string
@@ -15,6 +23,10 @@ interface AboutCard {
   transition: string
 }
 
+// =========================
+// ABOUT CARD DATA
+// =========================
+
 const ABOUT_CARDS: AboutCard[] = [
   {
     id: 'about-background',
@@ -22,7 +34,7 @@ const ABOUT_CARDS: AboutCard[] = [
     description:
       'Bachelor of Science in Computer Science Major in Cyber Security and Forensics Student',
     detail:
-      'I am currently a Second year BS Computer Science Major in Cybersecurity and Forensics Student at National University - Asia Pacific College in Magallanes Makati.',
+      'I am currently a Second year BS Computer Science Major in Cybersecurity and Forensics at National University - Asia Pacific College in Magallanes Makati.',
 
     position: {
       column: '1 / -1',
@@ -31,7 +43,7 @@ const ABOUT_CARDS: AboutCard[] = [
       minHeight: '280px',
     },
 
-    InTransition: 'opacity: 0; transform: translateY(100px);',
+    InTransition: 'opacity: 0; transform: translateX(200px);',
     transition:
       'transition: opacity 1.2s ease-out, transform 1.9s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.3s ease, border-color 0.3s ease;',
   },
@@ -41,7 +53,7 @@ const ABOUT_CARDS: AboutCard[] = [
     title: 'My Hobbies',
     description: 'Technology, problem-solving, basketball, and music.',
     detail:
-      'outside of being a tech student, i am a coffee and music enthusiast, i like math and being physically active, though my math skills are not impressive, but i do find learning math fun and interesting. in my free time i play basketball, spendtime with friends, and try to work on projects that genuinely interests me',
+      'Outside of being a tech student, I am a coffee and music enthusiast. I like math and being physically active. Though my math skills are not impressive, I find learning math fun and interesting. In my free time, I play basketball, spend time with friends, and work on projects that genuinely interest me.',
 
     position: {
       column: '1 / -1',
@@ -50,38 +62,30 @@ const ABOUT_CARDS: AboutCard[] = [
       minHeight: '230px',
     },
 
-    InTransition: 'opacity: 0; transform: translateX(-150px);',
+    InTransition: 'opacity: 0; transform: translateX(-200px);',
     transition:
       'transition: opacity 1s ease-out, transform 1s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.3s ease, border-color 0.3s ease;',
   },
 ]
 
-const SHOW_WHEN_VISIBLE = 0.2
-const BOTTOM_MARGIN = '12%'
+// =========================
+// VISIBILITY SETTINGS
+// =========================
+
+const SHOW_WHEN_VISIBLE = 0.1
+const BOTTOM_MARGIN = '0.1%'
+
+// =========================
+// ABOUT ME INITIALIZATION
+// =========================
 
 export function setAboutMeSection(): () => void {
-  const rootElement = document.getElementById('aboutMeSection')
-  const moreAMElement = document.getElementById('moreAM')
+  const root = document.getElementById('aboutMeSection')
 
-  if (!(rootElement instanceof HTMLElement)) {
+  if (!(root instanceof HTMLElement)) {
     console.error('About Me section element not found.')
     return () => {}
   }
-
-  if (!(moreAMElement instanceof HTMLElement)) {
-    console.error('MoreAM section element not found.')
-    return () => {}
-  }
-
-  const root: HTMLElement = rootElement
-  const moreAM: HTMLElement = moreAMElement
-
-  moreAM.before(root)
-
-
-  // WHICH CARDS SHOW WHERE (use the ids from ABOUT_CARDS)
-  const SIDE_IDS = ['about-background'] // next to the heading
-  const BELOW_IDS = ['about-interests'] // full row below the heading and the card above
 
   const pick = (ids: string[]) =>
     ABOUT_CARDS.filter((card) => ids.includes(card.id))
@@ -103,60 +107,129 @@ export function setAboutMeSection(): () => void {
     </article>
   `
 
-  // SECTION CONTENT
+  // =========================
+  // HTML STRUCTURE
+  // =========================
+
   root.innerHTML = `
     <div class="aboutme-layout">
 
-      <header class="aboutme-heading">
-        <h1 id="aboutmeheading">
-          Hello, <br> I'm Andrew
-        </h1>
+      <div class="aboutme-top">
+
+        <header class="aboutme-heading">
+          <h1 id="aboutmeheading">
+            Hello, <br> I'm Andrew
+          </h1>
+        </header>
+
+        <div class="aboutme-image-background">
+
+          ${createImage(IMAGES[0])}
+
+          <div class="aboutme-background">
+            ${pick(['about-background']).map(cardHtml).join('')}
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="aboutme-student-row">
+
+        <div class="aboutme-image-interests">
+
+          ${createImage(IMAGES[1])}
+
+          <div class="aboutme-interests">
+            ${pick(['about-interests']).map(cardHtml).join('')}
+          </div>
+
+        </div>
+
+        <header class="aboutme-student-heading">
+          <h1></h1>
+        </header>
+
+      </div>
+
+      <header class="aboutme-hobbyist-heading">
+        <h1></h1>
       </header>
-
-      <div class="aboutme-grid">
-        ${pick(SIDE_IDS).map(cardHtml).join('')}
-      </div>
-
-      <div class="aboutme-grid aboutme-below">
-        ${pick(BELOW_IDS).map(cardHtml).join('')}
-      </div>
 
     </div>
   `
 
+  // =========================
+  // PARALLAX INITIALIZATION
+  // =========================
+
+  const cleanupParallax = initParallaxImages()
+
+  // =========================
   // ANIMATION ELEMENTS
+  // =========================
+
   const cards = root.querySelectorAll<HTMLElement>('.aboutme-card')
-  const heading = root.querySelector<HTMLElement>('.aboutme-heading')
+
+  const headings = root.querySelectorAll<HTMLElement>(
+    '.aboutme-heading, .aboutme-student-heading, .aboutme-hobbyist-heading',
+  )
 
   const animatedElements = [
-    ...(heading ? [heading] : []),
+    ...Array.from(headings),
     ...Array.from(cards),
   ]
 
-  // INTERSECTION OBSERVER
+  // =========================
+  // MAIN HEADING OBSERVER
+  // =========================
+
+  const mainHeading = root.querySelector<HTMLElement>('.aboutme-heading')
+
+  const headingObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        entry.target.classList.toggle('visible', entry.isIntersecting)
+      })
+    },
+    {
+      threshold: 0,
+      rootMargin: '0px 0px 100px 0px',
+    },
+  )
+
+  if (mainHeading) {
+    headingObserver.observe(mainHeading)
+  }
+
+  // =========================
+  // OTHER ELEMENTS OBSERVER
+  // =========================
+
   const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible')
-        } else {
-          entry.target.classList.remove('visible')
-        }
+        entry.target.classList.toggle('visible', entry.isIntersecting)
       })
     },
     {
       threshold: SHOW_WHEN_VISIBLE,
-      rootMargin: `0px 0px -${BOTTOM_MARGIN} 0px`,
+      rootMargin: `-${BOTTOM_MARGIN} 0px -${BOTTOM_MARGIN} 0px`,
     },
   )
 
-  animatedElements.forEach((element) => {
-    observer.observe(element)
-  })
+  animatedElements
+    .filter((element) => !element.classList.contains('aboutme-heading'))
+    .forEach((element) => observer.observe(element))
 
+  // =========================
   // CLEANUP
+  // =========================
+
   return () => {
     observer.disconnect()
+    headingObserver.disconnect()
+    cleanupParallax()
     root.replaceChildren()
   }
 }

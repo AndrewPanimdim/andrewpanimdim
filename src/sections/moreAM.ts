@@ -117,6 +117,19 @@ function renderStack(list: HTMLElement, items: string[]): void {
   )
 }
 
+
+export function setmoreaboutmeinfo(): void {
+  const rootinfo = document.querySelector<HTMLElement>('#moream-info')
+  if (!rootinfo) throw new Error('Missing #moream-info element')
+
+  rootinfo.innerHTML = `
+    <p>I also enjoy experimenting, learning, and creating softwares in my free time</p>
+  `
+}
+
+
+
+
 export function setmoreaboutme(): () => void {
   const root = document.querySelector<HTMLElement>('#moreAM')
   if (!root) throw new Error('Missing #moreAM element')
@@ -125,6 +138,8 @@ export function setmoreaboutme(): () => void {
 
   root.innerHTML = CARDS.map(
     (card) => `
+      
+      
       <a
         class="am-card am-project-link"
         id="${card.id}"
@@ -175,8 +190,11 @@ export function setmoreaboutme(): () => void {
   )
 
   root.querySelectorAll<HTMLElement>('.am-card').forEach((card) => {
-    observer.observe(card)
-  })
+  observer.observe(card)
+})
+
+const info = document.querySelector<HTMLElement>('#moream-info')
+if (info) observer.observe(info)
 
   return () => {
     stopped = true

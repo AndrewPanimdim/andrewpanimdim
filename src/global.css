@@ -7,6 +7,10 @@
 @import url('https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Barlow+Condensed:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Bungee&family=Caacupe+One&family=Changa+One:ital@0;1&family=Titan+One&display=swap');
 
 
+@import url('https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Barlow+Condensed:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Bungee&family=Caacupe+One&family=Changa+One:ital@0;1&family=League+Gothic&family=Titan+One&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Barlow+Condensed:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Bungee&family=Caacupe+One&family=Changa+One:ital@0;1&family=League+Gothic&family=MuseoModerno:ital,wght@0,100..900;1,100..900&family=Titan+One&display=swap');
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
 
 * {
 
@@ -33,17 +37,24 @@ body::-webkit-scrollbar {
   height: 0;
 }
 
+html,
+body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+}
+
 
 
 
 
 body {
 
-  font-family: 'Barlow Condensed', sans-serif;
+  font-family: 'Poppins', sans-serif;
 
-  background-color: #070707;
+  background-color: #000000;
 
-  color: #fff;
+  color: #fffcfc;
 
   cursor: none;
   
@@ -68,6 +79,12 @@ main {
 
   z-index: 1;
 
+}
+
+#flower {
+  width: 350px;
+  height: 450px;
+  position: relative;
 }
 
 
@@ -164,7 +181,8 @@ main {
 
   gap: 8px;
 
-  color: #fff;
+  color: var(--gh-text-color, #fff);
+
 
   text-decoration: none;
 
@@ -186,6 +204,7 @@ main {
 
     visibility 0s linear 0s;
 
+  font-family: 'Barlow Condensed', sans-serif;
 }
 
 /* hidden state: pushed to the right and faded out */
@@ -262,7 +281,8 @@ main {
 
   white-space: nowrap;
 
-  color: #fff;
+  color: inherit;
+
 
   background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0 1px;
 
@@ -273,6 +293,7 @@ main {
 .gh-badge:hover .gh-name {
 
   background-size: 100% 1px;
+  
 
 }
 
@@ -342,7 +363,7 @@ main {
 
 .gh-badge:hover .gh-stars {
 
-  color: #fff;
+  color: inherit;
 
 }
 
@@ -480,7 +501,7 @@ main {
 
   position: absolute;
 
-  top: 110%;
+  top: 170%;
 
 }
 
@@ -666,7 +687,6 @@ main {
     min-height: 100svh;
   }
 
-  #cursertrack,
   .gh-badge {
     display: none;
   }
@@ -681,6 +701,15 @@ main {
    ========================= */
 
 /* ---- Tablet and small laptops: 2 columns, cards stack in normal flow ---- */
+
+
+@media (max-width: 650px) {
+  
+  #cursertrack{
+    display: none;
+  }
+}
+
 
 @media (max-width: 1024px) {
 

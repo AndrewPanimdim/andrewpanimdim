@@ -1,0 +1,121 @@
+/* =====================================================
+   IMAGES CONTAINER
+   ===================================================== */
+
+#image-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* =====================================================
+   IMAGE CONTAINER
+   ===================================================== */
+
+.image-container {
+  position: relative;
+  
+
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: 24px;
+
+  box-sizing: border-box;
+}
+
+/* IMAGE 1 */
+
+.image-container-1 {
+  position: relative;
+
+  top: 110vh;    /* Move down */
+  left: -24vw;
+
+  
+  /*transform: translate(0px, 40%);
+
+  margin-top: 30%;
+  margin-left: 20%;
+  margin-right: auto;
+*/
+
+  width: min(100%, 450px);
+  margin: 0 auto;
+}
+
+/* IMAGE 2 */
+
+.image-container-2 {
+  position: relative;
+
+  z-index: 10;
+
+  top: 150vh;    /* Move down */
+  left: -44vw;
+
+
+  width: min(100%, 500px);
+  margin: 40px auto 0;
+}
+
+/* =====================================================
+   IMAGE
+   ===================================================== */
+
+.image-container img[data-parallax] {
+  display: block;
+
+  width: 100%;
+  height: 120%;
+
+  object-fit: cover;
+  object-position: center;
+
+  will-change: transform;
+  transition: transform 0.1s ease-out;
+}
+
+/* =====================================================
+   INDIVIDUAL IMAGE ADJUSTMENTS
+   ===================================================== */
+
+.test-image,
+.test-image2 {
+  position: relative;
+  top: -30px;
+  left: 0;
+}
+
+/* =====================================================
+   RESPONSIVE
+   ===================================================== */
+
+@media (max-width: 640px) {
+  .image-container-1,
+  .image-container-2 {
+    width: min(90%, 320px);
+    margin-inline: auto;
+
+  }
+
+  .image-container-1{
+    top:35vh;
+    left:10vw;
+  }
+  
+
+
+  .image-container-2 {
+    
+    left:-10vw;
+
+    top: 52vh;
+
+  }
+}
+
+
+ 

@@ -120,22 +120,25 @@ def cv_view():
     cv = DATA["cv"]
 
     # EDUCATION
+    
     education = "".join(
-        f"""
-        <div class="item">
-            <h3>{escape(level.replace("-", " ").title())}</h3>
-            <p>{escape(info["school"])}</p>
-            <span>{escape(info["time"])}</span>
-            <ul>
-                {"".join(
-                    f"<li>{escape(str(v))}</li>"
-                    for v in info.get("achievements", {}).values()
-                )}
-            </ul>
-        </div>
-        """
-        for level, info in cv["education"].items()
+    f"""
+    <div class="item">
+        <h3>{escape(info["school"])}</h3>
+        <p>{escape(level.replace("-", " ").title())}</p>
+        <span>{escape(info["time"])}</span>
+        <ul>
+            {"".join(
+                f"<li>{escape(str(v))}</li>"
+                for v in info.get("achievements", {}).values()
+            )}
+        </ul>
+    </div>
+    """
+    for level, info in cv["education"].items()
     )
+
+
 
     # PROJECTS
     project_items = []
@@ -178,11 +181,22 @@ def cv_view():
 
     projects_html = "".join(project_items)
 
+    # CONTACT INFORMATION
+    contact_html = f"""
+        <p class="contact-address">{escape(cv["address"])}</p>
+        <p class="contact-details">
+            {escape(cv["socials"]["number"])}
+            <span>•</span>
+            {escape(cv["socials"]["email"])}
+        </p>
+    """
+
     # SOCIALS
     socials_html = "".join(
         f'<a href="{escape(url)}" target="_blank" '
         f'rel="noopener noreferrer">{escape(name.title())}</a>'
         for name, url in cv["socials"].items()
+        if name in ("github", "linkedin", "instagram")
     )
 
     # SKILLS
@@ -239,10 +253,27 @@ def cv_view():
                 font-size: 34px;
                 margin-bottom: 18px;
                 line-height: 1.3;
+                color: #4169E1;
             }}
 
-            header p {{
-                margin-bottom: 25px;
+            .contact-address {{
+                margin: 0;
+                color: #555;
+            }}
+
+            .contact-details {{
+                margin: 0 0 12px;
+                color: #555;
+            }}
+
+            .contact-details span {{
+                margin: 0 8px;
+                color: #888;
+            }}
+
+            .socials {{
+                margin-top: 8px;
+                color: #555;
             }}
 
             /* SECTIONS */
@@ -258,6 +289,7 @@ def cv_view():
                 border-bottom: 2px solid #222;
                 font-size: 20px;
                 text-transform: uppercase;
+                color: #4169E1;
             }}
 
             /* CONTENT */
@@ -353,9 +385,14 @@ def cv_view():
         <main>
             <header>
                 <h1>{escape(cv["me"])}</h1>
-                <p>{escape(cv["summary"])}</p>
-                <div>{socials_html}</div>
+                {contact_html}
+                <div class="socials">{socials_html}</div>
             </header>
+
+            <section>
+                <h2>Summary</h2>
+                <p>{escape(cv["summary"])}</p>
+            </section>
 
             <section>
                 <h2>Education</h2>
@@ -368,7 +405,7 @@ def cv_view():
             </section>
 
             <section>
-                <h2>Skills</h2>
+                <h2>Technical Skills</h2>
                 {skills_html}
             </section>
         </main>

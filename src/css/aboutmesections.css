@@ -1,73 +1,205 @@
+
+/* =====================================================
+   UNSELECTABLE ABOUT ME SECTION
+   ===================================================== */
+
+#aboutMeSection,
+#aboutMeSection * {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
 /* =====================================================
    ABOUT ME SECTION
    ===================================================== */
 
 #aboutMeSection {
   position: relative;
-  top: auto;
-  left: auto;
-  right: auto;
+  top: 41%;
 
-  width: min(100%, 1100px);
-  margin: 110vh auto 0;
+  width: 100%;
+  margin: 0;
 
   padding: 0;
   box-sizing: border-box;
 }
 
 /* =====================================================
-   ABOUT ME LAYOUT
+   MAIN LAYOUT
    ===================================================== */
 
 .aboutme-layout {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: start;
-  gap: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 28px;
 }
 
 /* =====================================================
-   ABOUT ME HEADING
+   HEADING + BACKGROUND
+   ===================================================== */
+
+.aboutme-top,
+.aboutme-student-row {
+  position: relative;
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 40px;
+
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.aboutme-top {
+  margin: 0;
+}
+
+.aboutme-student-row {
+  margin-top: 20px;
+}
+
+/* =====================================================
+   MAIN HEADING
    ===================================================== */
 
 .aboutme-heading {
-  max-width: 600px;
-  margin-bottom: 0;
+  position: relative;
+  z-index: 2;
+
+  left: 4vw;
+  top: 90vh;
+
+  grid-column: 1;
+  grid-row: 1;
+
+  width: 130%;
+  max-width: none;
+  margin: 0;
 
   opacity: 0;
-  transform: translateX(-160px);
+  transform: translateX(-860px);
 
   transition:
-    opacity 0.8s ease-out,
-    transform 3s cubic-bezier(0.2, 0.8, 0.2, 1);
+    opacity 0.25s ease-out,
+    transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 
   will-change: opacity, transform;
 }
 
-.aboutme-heading.visible {
+.aboutme-heading.visible,
+.aboutme-student-heading.visible,
+.aboutme-hobbyist-heading.visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: translateX(0);
 }
 
-.aboutme-heading h1 {
+.aboutme-heading h1,
+.aboutme-student-heading h1,
+.aboutme-hobbyist-heading h1 {
+  width: 100%;
   margin: 0;
-  color: #fff;
+
+  color: #000000;
 
   font-family: 'Barlow Condensed', sans-serif;
-  font-size: clamp(48px, 8vw, 90px);
+  font-size: clamp(40px, 10vw, 140px);
   font-weight: 800;
 
   line-height: 0.95;
   letter-spacing: -2px;
 }
 
-.aboutme-heading p {
-  margin-top: 16px;
+/* =====================================================
+   BACKGROUND CARD CONTAINER
+   ===================================================== */
 
-  color: rgba(255, 255, 255, 0.55);
+.aboutme-background {
+  position: relative;
 
-  font-size: 1.1rem;
-  line-height: 1.7;
+  top: 110vh;
+  left: -23vw;
+
+  grid-column: 1;
+  grid-row: 1;
+
+  width: 100%;
+  min-width: 0;
+  margin-top: 0;
+}
+
+/* =====================================================
+   STUDENT HEADING
+   ===================================================== */
+
+.aboutme-student-heading {
+  position: relative;
+  top: 75vh;
+  left: 10vw;
+  z-index: 2;
+
+  grid-column: 1;
+  grid-row: 1;
+
+  width: 100%;
+  margin: 0;
+
+  opacity: 0;
+  transform: translateX(-160px);
+
+  transition:
+    opacity 0.8s ease-out 0.5s,
+    transform 3s cubic-bezier(0.2, 0.8, 0.2, 1) 0.5s;
+
+  will-change: opacity, transform;
+}
+
+/* =====================================================
+   INTERESTS CARD CONTAINER
+   ===================================================== */
+
+.aboutme-interests {
+  position: relative;
+
+  top: 87vh;
+  right: -5vw;
+
+  grid-column: 2;
+  grid-row: 1;
+
+  text-align: left;
+
+  width: 80%;
+  min-width: 0;
+  margin: 0;
+}
+
+/* =====================================================
+   HOBBYIST HEADING — FULL WIDTH
+   ===================================================== */
+
+.aboutme-hobbyist-heading {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  min-height: 280px;
+  margin: 0;
+
+  opacity: 0;
+  transform: translateX(200px);
+
+  transition:
+    opacity 1.2s ease-out,
+    transform 1.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  will-change: opacity, transform;
 }
 
 /* =====================================================
@@ -76,8 +208,11 @@
 
 .aboutme-grid {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
+
+  width: 100%;
   gap: 18px;
+  margin-top: 35%;
 }
 
 /* =====================================================
@@ -87,7 +222,8 @@
 .aboutme-card {
   position: relative;
 
-  min-height: 230px;
+  width: 100%;
+  min-height: 280px;
 
   display: flex;
   flex-direction: column;
@@ -96,13 +232,15 @@
   text-align: center;
 
   padding: clamp(22px, 3vw, 36px);
+  box-sizing: border-box;
 
   overflow: hidden;
-
   border-radius: 24px;
 
   background: rgba(255, 255, 255, 0);
   border: 1px solid rgba(255, 255, 255, 0);
+
+  color: #000000;
 
   transition:
     opacity 1.2s ease-out,
@@ -111,24 +249,14 @@
     border-color 0.3s ease;
 
   will-change: opacity, transform;
-
-  color: #fff;
-  box-sizing: border-box;
 }
 
-/* Reveal animation */
+/* REVEAL ANIMATION */
 
 .aboutme-card.visible {
   opacity: 1 !important;
   transform: translateY(0) translateX(0) !important;
 }
-
-/* Hover */
-
-/*.aboutme-card:hover {
-  background: rgba(255, 255, 255, 0.075);
-  border-color: rgba(255, 255, 255, 0.22);
-}*/
 
 /* =====================================================
    CARD CONTENT
@@ -139,66 +267,92 @@
 }
 
 /* =====================================================
-   CARD HOVER
+   HOBBIES CARD
    ===================================================== */
 
-@media (hover: hover) {
-  
-  /*
-  .aboutme-card:hover {
-    background: rgba(255, 255, 255, 0.055);
-    border-color: rgba(255, 255, 255, 0.22);
-
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
-    transform: translateY(-4px);
-  }*/
+.aboutme-below {
+  width: 100%;
+  margin-top: 0;
 }
 
 /* =====================================================
-   RESPONSIVE
+   RESPONSIVE — TABLET
    ===================================================== */
 
 @media (max-width: 1024px) {
   #aboutMeSection {
-    width: min(92%, 760px);
+    width: 100%;
+  }
+
+  .aboutme-top,
+  .aboutme-student-row {
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .aboutme-heading h1,
+  .aboutme-student-heading h1,
+  .aboutme-hobbyist-heading h1 {
+    font-size: clamp(48px, 8vw, 80px);
   }
 }
 
+/* =====================================================
+   RESPONSIVE — MOBILE
+   ===================================================== */
+
 @media (max-width: 640px) {
   #aboutMeSection {
-    top: auto;
-
-    width: calc(100% - 32px);
-    margin: 105svh auto 0;
-
+    width: 100%;
+    margin: 0;
     padding-bottom: 0;
   }
 
   .aboutme-layout {
+    gap: 20px;
+  }
+
+  .aboutme-top,
+  .aboutme-student-row {
     grid-template-columns: 1fr;
-    gap: 24px;
+    gap: 20px;
   }
 
-  .aboutme-heading {
-    margin-bottom: 0;
+  .aboutme-heading,
+  .aboutme-student-heading {
+    grid-column: 1;
+    grid-row: auto;
+
+    width: 100%;
   }
 
-  .aboutme-heading h1 {
-    font-size: clamp(2.5rem, 12vw, 4rem);
+  .aboutme-background,
+  .aboutme-interests {
+    grid-column: 1;
+    grid-row: auto;
   }
 
-  .aboutme-heading p {
-    font-size: 1rem;
+  .aboutme-heading h1,
+  .aboutme-student-heading h1,
+  .aboutme-hobbyist-heading h1 {
+    font-size: clamp(3.5rem, 13vw, 5rem);
+    letter-spacing: -1px;
   }
 
-  .aboutme-grid {
-    grid-template-columns: 1fr;
+  .aboutme-hobbyist-heading {
+    min-height: 180px;
   }
 
   .aboutme-card {
     grid-column: 1 !important;
     grid-row: auto !important;
+
     width: 100% !important;
+    min-height: 230px;
+  }
+
+  .aboutme-below {
+    margin-top: 0;
   }
 }
 
@@ -208,6 +362,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .aboutme-heading,
+  .aboutme-student-heading,
+  .aboutme-hobbyist-heading,
   .aboutme-card {
     opacity: 1;
     transform: none;
@@ -215,7 +371,22 @@
   }
 }
 
+/* =====================================================
+   MOBILE POSITION ADJUSTMENTS
+   ===================================================== */
 
-.aboutme-below {
-  grid-column: 1 / -1;
+@media (max-width: 600px) {
+  .aboutme-background {
+    top: 42vh;
+    left: 1vw;
+  }
+
+  .aboutme-heading {
+    top: 33vh;
+  }
+
+  .aboutme-interests {
+    top: 62vh;
+    left: 8vw;
+  }
 }

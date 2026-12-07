@@ -6,20 +6,32 @@ import './css/moream.css'
 import './css/projectssection.css'
 import './css/home.css'
 
-import { setupAboutMe } from './sections/aboutme.ts'
-import { setupFloat } from './sections/float.ts'
-import { setupHello } from './sections/hello.ts'
+import './css/sections.css'
+
+import './css/images.css'
+
+//import { setupAboutMe } from './sections/aboutme.ts'
+//aimport { setupFloat } from './sections/float.ts'
+//import { setupHello } from './hello.ts'
+
+
 import { initCurserTrack } from './sections/cursortrack.ts'
 import { initTopNav } from './sections/topnav'
 import { initGithubBadge } from './sections/githubbadge.ts'
 import { initScrollDelay } from './sections/scrolldelay.ts'
 
 import { setAboutMeSection } from './sections/aboutmesection.ts'
-import { setExperienceSection } from './sections/experiencesection.ts'
-import { setmoreaboutme } from './sections/moreAM.ts'
-import { setupDivScrollAnimation } from './sections/backgroundanimationscroll.ts'
+//import { setExperienceSection } from './sections/experiencesection.ts'
+import { setmoreaboutme, setmoreaboutmeinfo  } from './sections/moreAM.ts'
+//import { setupDivScrollAnimation } from './sections/backgroundanimationscroll.ts'
 
-import { setBuiltof } from './sections/builtof.ts'
+//import { setBuiltof } from './sections/builtof.ts'
+
+import { initsectionone, initsectiontwo } from './sections/sections.ts'
+
+//import { setupFlower } from './sections/flower'
+
+
 
 
 // =========================
@@ -38,19 +50,47 @@ if (!app) {
 
 app.innerHTML = `
   <main>
-    <h1 id="hello">Hello, World</h1>
+
+    <div id="sectionone"></div>
+
+
+    <div class="aboutme-page-layout">
+
+      <section id="aboutMeSection"></section>
+
+    </div>
+
+
+
+
+
+    <div id="flower"></div>
 
     <div id="aboutme"></div>
   
-    <div id="built-of"> built</div>
+    <div id="built-of"></div>
 
     <div id="github"></div>
 
-    <section id="aboutMeSection"></section>
 
-    <section id="moreAM"></section>
 
-    <section id="experiencesection"></section>
+
+
+      <section id="moream-info"></section>
+
+      <section id="moreAM"></section>
+
+      <section id="experiencesection"></section>
+
+    
+
+      
+    <div id="sectiontwo">SECTION TWO</div>
+    
+
+
+
+
 
     <div id="name"></div>
 
@@ -65,11 +105,20 @@ app.innerHTML = `
 // GENERAL SETUP
 // =========================
 
-setupHello()
-setupFloat()
-setupAboutMe()
+//setupFloat()
+//setupAboutMe()
+
+
+initsectionone()
+
+initsectiontwo()
+
 
 initCurserTrack()
+
+
+
+//setupHello()
 
 //setupGitHubprofile(); on hold muna tong github profile fetching component
 
@@ -86,7 +135,14 @@ initScrollDelay()
 
 setAboutMeSection()
 setmoreaboutme()
-setExperienceSection()
+setmoreaboutmeinfo()
+
+//setExperienceSection()
+//setupFlower()
+
+// =========================
+// IMAGE COMPONENT
+// =========================
 
 
 // =========================
@@ -94,9 +150,9 @@ setExperienceSection()
 // =========================
 
 initGithubBadge()
-setupDivScrollAnimation()
+//setupDivScrollAnimation()
 
-setBuiltof()
+//setBuiltof()
 
 
 // =========================
@@ -108,4 +164,3 @@ if (import.meta.hot) {
     cleanupTopNav()
   })
 }
-

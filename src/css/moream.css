@@ -1,12 +1,34 @@
 /* MORE ABOUT ME — Desktop = collage, Tablet = 2 columns, Phone = 1 column */
 
+#moream-info {
+  position: relative;
+  top: 60vh;
+  z-index: 2;
+  margin-bottom: 15vh ;
+  opacity: 0;
+  font-size: 1.2rem;
+  transform: translateX(20vw);
+  transition:
+    opacity 1s ease-out,
+    transform 2s cubic-bezier(0.2, 0.8, 0.2, 1);
+  
+}
+
+#moream-info.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
 #moreAM {
+
+  top: 110vh;
   --am-offset: clamp(24px, 4vw, 80px);
   position: relative;
   width: 74%;
   margin: clamp(60px, 14vh, 140px) auto 0;
   aspect-ratio: 5 / 4;
   box-sizing: border-box;
+  margin-top: 20%;
 }
 
 /* Cards */
@@ -15,8 +37,8 @@
   position: absolute;
   padding: clamp(8px, 1vw, 12px);
   border-radius: clamp(18px, 2vw, 28px);
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0);
+  border: 1px solid rgba(255, 255, 255, 0);
   opacity: 0;
   transform: translateY(40px);
   transition:
@@ -24,23 +46,39 @@
     transform 2s cubic-bezier(0.2, 0.8, 0.2, 1);
   will-change: opacity, transform;
   box-sizing: border-box;
+  pointer-events: none
+  
 }
+
+
+
 
 .am-card.visible {
   opacity: 1;
   transform: translateY(0);
+   pointer-events: auto;
+  
 }
 
 /* Desktop collage positioning */
+
+/* Smooth hover transition */
+.am-card {
+  transition:1s;
+  
+}
+
+.am-card:hover {
+  scale: 1.04;
+  background: rgba(255, 255, 255, 0.082);
+  border-color: rgba(255, 255, 255, 0.075);
+}
 
 #am-a {
   top: 0;
   left: 0;
   width: 62%;
   transform: translateX(-120px);
-  transition:
-    opacity 0.8s ease-out,
-    transform 3s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 #am-a.visible,
@@ -52,38 +90,32 @@
 }
 
 #am-b {
-  top: -5%;
+  top: 50%;
   right: 0;
-  width: 35%;
+  width: 45%;
   margin-top: var(--am-offset);
   transform: translateX(120px);
 }
 
 #am-c {
-  top: 30%;
-  right: 0;
-  width: 35%;
+  top: 125%;
+  right:10%;
+  width: 45%;
   margin-top: var(--am-offset);
   transform: translateX(120px);
-  transition:
-    opacity 1s ease-out,
-    transform 1s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 #am-d {
-  top: 45%;
+  top: 65%;
   left: 0;
-  width: 30%;
+  width: 50%;
   margin-top: var(--am-offset);
   transform: translateX(-120px);
-  transition:
-    opacity 0.8s ease-out,
-    transform 1s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 #am-e {
-  top: 45%;
-  left: 32%;
+  top: 145%;
+  left: 2%;
   width: 30%;
   margin-top: var(--am-offset);
 }
@@ -197,21 +229,67 @@
   transform: translateY(0);
 }
 
-/* Tablet */
 
-@media (max-width: 768px) {
-  #moreAM {
-    width: min(90%, 650px);
-    aspect-ratio: auto;
-    margin: 6svh auto 0;
-    padding-bottom: 100px;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
-    align-items: stretch;
+
+
+
+
+
+/* =====================================================
+   TABLET AND MOBILE — NORMAL GRID
+   ===================================================== */
+
+@media (max-width: 668px) {
+  #projects-scene {
+    height: auto;
+    view-timeline-name: none;
   }
 
-  /* Remove desktop collage positioning */
+  #projects-stage {
+    position: relative;
+    height: auto;
+    overflow: visible;
+  }
+
+  #sectiontwo {
+    display: none;
+  }
+
+  #moream-info {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: 90%;
+    margin: 0 auto;
+  }
+
+  #projects-viewport {
+    position: relative;
+    top: auto;
+    height: auto;
+    overflow: visible;
+  }
+
+  #moreAM {
+    position: relative;
+    display: grid;
+
+    top: auto;
+    left: auto;
+
+    width: min(90%, 650px);
+    height: auto;
+
+    margin: 6svh auto 0;
+    padding: 0 0 100px;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+
+    animation: none;
+    transform: none;
+  }
+
   .am-card,
   #am-a,
   #am-b,
@@ -219,31 +297,20 @@
   #am-d,
   #am-e {
     position: relative;
+
     top: auto;
     right: auto;
     bottom: auto;
     left: auto;
+
     width: 100%;
+    max-width: none;
+    height: auto;
+
     margin: 0;
     padding: 10px;
-  }
 
-  .am-card {
-    opacity: 0;
-    transform: translateY(25px);
-    transition:
-      opacity 0.8s ease-out,
-      transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
-  }
-
-  .am-card.visible,
-  #am-a.visible,
-  #am-b.visible,
-  #am-c.visible,
-  #am-d.visible,
-  #am-e.visible {
-    opacity: 1;
-    transform: translateY(0);
+    flex: initial;
   }
 
   .am-media {
@@ -255,75 +322,14 @@
     height: 100%;
     object-fit: cover;
   }
-
-  .am-info {
-    gap: 8px;
-    padding: 0 2px 4px;
-  }
-
-  .am-card .am-info h2 {
-    font-size: 1rem;
-  }
-
-  .am-stack {
-    gap: 5px;
-  }
-
-  .am-stack li {
-    font-size: 0.7rem;
-    padding: 4px 8px;
-  }
 }
-
-/* Mobile */
 
 @media (max-width: 480px) {
   #moreAM {
     width: min(88%, 400px);
     grid-template-columns: 1fr;
     gap: 22px;
-    margin-top: 6svh;
     padding-bottom: 70px;
-  }
-
-  .am-card,
-  #am-a,
-  #am-b,
-  #am-c,
-  #am-d,
-  #am-e {
-    padding: 12px;
-    border-radius: 20px;
-  }
-
-  .am-media {
-    aspect-ratio: 16 / 9;
-    margin-bottom: 12px;
-  }
-
-  .am-info {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 9px;
-  }
-
-  .am-card .am-info h2 {
-    font-size: 1.05rem;
-  }
-
-  .am-stack {
-    gap: 6px;
-  }
-
-  .am-stack li {
-    padding: 5px 9px;
-  }
-
-  .am-view-project {
-    right: 10px;
-    bottom: 10px;
-    font-size: 10px;
-    padding: 6px 9px;
   }
 }
 

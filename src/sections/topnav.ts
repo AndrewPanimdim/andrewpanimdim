@@ -19,7 +19,6 @@ const NAV_SECTIONS: NavSection[] = [
     target: 'moreAM',
     className: 'tn-projects',
   },
-  
   {
     label: 'EXPERIENCE',
     target: 'experiencesection',
@@ -38,14 +37,11 @@ const NAV_SECTIONS: NavSection[] = [
 let previousCleanup: (() => void) | null = null
 
 export function initTopNav(): () => void {
-  // Clean up an existing instance before initializing another.
   previousCleanup?.()
   previousCleanup = null
 
   document.getElementById('topnav')?.remove()
 
-  // Only show buttons that can actually do something:
-  // a page link, or a section that exists on this page.
   const sectionsToRender = NAV_SECTIONS.filter(
     (item) => item.href || document.getElementById(item.target),
   )
@@ -96,14 +92,12 @@ export function initTopNav(): () => void {
 
   let activeCard: HTMLAnchorElement | null = null
 
-  // Scroll tracking.
   let lastY = Math.max(0, window.scrollY)
   let lastDirection: 'up' | 'down' | null = null
   let directionTravel = 0
   let scrollFrame = 0
 
   let destroyed = false
-  let miniTimer: number | undefined
 
   const isTouchDevice = () =>
     window.matchMedia('(pointer: coarse)').matches
@@ -136,7 +130,6 @@ export function initTopNav(): () => void {
       .sort((a, b) => a.top - b.top)
   }
 
-  // Move active indicator.
   const moveIndicator = (card: HTMLAnchorElement) => {
     if (!indicator || nav.classList.contains('compact')) return
 
@@ -144,7 +137,6 @@ export function initTopNav(): () => void {
     indicator.style.transform = `translateX(${card.offsetLeft}px)`
   }
 
-  // Clear active navigation.
   const clearActive = () => {
     cards.forEach((card) => {
       card.classList.remove('active')
@@ -162,7 +154,6 @@ export function initTopNav(): () => void {
     }
   }
 
-  // Update active navigation.
   const setActive = (target: string) => {
     const card = cards.find(
       (item) => item.dataset.section === target,
@@ -184,26 +175,6 @@ export function initTopNav(): () => void {
       indicator.style.opacity = '1'
     }
 
-    // Update mini navigation label.
-    if (mini) {
-      window.clearTimeout(miniTimer)
-
-      mini.classList.add('is-changing')
-
-      miniTimer = window.setTimeout(() => {
-        if (destroyed) return
-
-        mini.textContent =
-          card.querySelector('span')?.textContent?.trim() ?? ''
-
-        requestAnimationFrame(() => {
-          if (!destroyed) {
-            mini.classList.remove('is-changing')
-          }
-        })
-      }, 120)
-    }
-
     requestAnimationFrame(() => {
       if (!destroyed) {
         moveIndicator(card)
@@ -211,7 +182,6 @@ export function initTopNav(): () => void {
     })
   }
 
-  // Detect the currently visible section.
   const updateActiveSection = () => {
     const sections = getSections()
 
@@ -245,7 +215,6 @@ export function initTopNav(): () => void {
     }
   }
 
-  // Navigate to a section.
   const scrollToSection = (target: string) => {
     const section = document.getElementById(target)
 
@@ -257,20 +226,16 @@ export function initTopNav(): () => void {
     const destination =
       section.getBoundingClientRect().top + window.scrollY
 
-    // Reduced motion: jump instantly.
     if (prefersReducedMotion()) {
       window.scrollTo({ top: destination, behavior: 'auto' })
       return
     }
 
-    // Touch devices: the custom wheel-based scroll controller does not
-    // apply, so use the browser's native smooth scrolling.
     if (isTouchDevice()) {
       window.scrollTo({ top: destination, behavior: 'smooth' })
       return
     }
 
-    // Desktop: use the shared scroll controller (scrolldelay.ts).
     window.dispatchEvent(
       new CustomEvent<number>('portfolio:scroll-to', {
         detail: destination,
@@ -278,7 +243,6 @@ export function initTopNav(): () => void {
     )
   }
 
-  // Handle navigation button clicks.
   const onNavClick = (event: MouseEvent) => {
     const target = event.target
 
@@ -290,7 +254,6 @@ export function initTopNav(): () => void {
 
     event.preventDefault()
 
-    // Link to another page.
     const pageHref = card.dataset.href
 
     if (pageHref) {
@@ -307,7 +270,6 @@ export function initTopNav(): () => void {
 
   full?.addEventListener('click', onNavClick)
 
-  // Desktop indicator hover.
   cards.forEach((card) => {
     card.addEventListener('mouseenter', () => {
       if (destroyed || nav.classList.contains('compact')) return
@@ -334,19 +296,20 @@ export function initTopNav(): () => void {
     }
   })
 
-  // Expand navigation from the mini control only.
+  // Expand navigation when the compact navbar is clicked.
   const expandNav = () => {
+    if (!nav.classList.contains('compact')) return
+
     nav.classList.remove('compact')
     directionTravel = 0
     lastDirection = null
   }
 
+  nav.addEventListener('click', expandNav)
+
   const onMiniClick = (event: MouseEvent) => {
     event.stopPropagation()
-
-    if (nav.classList.contains('compact')) {
-      expandNav()
-    }
+    expandNav()
   }
 
   const onMiniKey = (event: KeyboardEvent) => {
@@ -359,7 +322,6 @@ export function initTopNav(): () => void {
   mini?.addEventListener('click', onMiniClick)
   mini?.addEventListener('keydown', onMiniKey)
 
-  // Reposition indicator after navbar transition.
   const onNavTransitionEnd = (event: TransitionEvent) => {
     if (event.target !== nav) return
     if (event.propertyName !== 'width') return
@@ -376,7 +338,6 @@ export function initTopNav(): () => void {
 
   nav.addEventListener('transitionend', onNavTransitionEnd)
 
-  // Handle viewport changes.
   const onResize = () => {
     lastY = Math.max(0, window.scrollY)
     directionTravel = 0
@@ -389,7 +350,6 @@ export function initTopNav(): () => void {
     }
   }
 
-  // Scroll state controller.
   const update = () => {
     scrollFrame = 0
 
@@ -398,7 +358,6 @@ export function initTopNav(): () => void {
     const y = Math.max(0, window.scrollY)
     const delta = y - lastY
 
-    // Always show full navbar near the top.
     if (y <= 10) {
       nav.classList.remove('compact')
       directionTravel = 0
@@ -407,7 +366,6 @@ export function initTopNav(): () => void {
       const newDirection: 'up' | 'down' =
         delta > 0 ? 'down' : 'up'
 
-      // Reset movement when direction changes.
       if (newDirection !== lastDirection) {
         lastDirection = newDirection
         directionTravel = 0
@@ -415,7 +373,6 @@ export function initTopNav(): () => void {
 
       directionTravel += Math.abs(delta)
 
-      // Touch devices get a slightly lower threshold.
       const threshold = isTouchDevice() ? 8 : 14
 
       if (
@@ -452,7 +409,6 @@ export function initTopNav(): () => void {
 
   window.addEventListener('resize', onResize)
 
-  // Initial state.
   requestAnimationFrame(() => {
     if (destroyed) return
 
@@ -465,19 +421,18 @@ export function initTopNav(): () => void {
     }
   })
 
-  // Cleanup.
   const destroy = () => {
     if (destroyed) return
 
     destroyed = true
 
-    window.clearTimeout(miniTimer)
     cancelAnimationFrame(scrollFrame)
 
     window.removeEventListener('scroll', onScroll)
     window.removeEventListener('resize', onResize)
 
     full?.removeEventListener('click', onNavClick)
+    nav.removeEventListener('click', expandNav)
     mini?.removeEventListener('click', onMiniClick)
     mini?.removeEventListener('keydown', onMiniKey)
 

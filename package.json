@@ -10,10 +10,12 @@
     "preview": "vite preview"
   },
   "devDependencies": {
+    "@types/three": "^0.187.0",
     "typescript": "~6.0.2",
     "vite": "^8.3.0"
   },
   "dependencies": {
-    "andrewpanimdim": "^0.1.0"
+    "andrewpanimdim": "^0.1.0",
+    "three": "^0.187.0"
   }
 }
