@@ -1,6 +1,8 @@
 
-export function initParallaxImages(): () => void {
-  const images = document.querySelectorAll<HTMLImageElement>(
+export function initParallaxImages(
+  scope: ParentNode = document,
+): () => void {
+  const images = scope.querySelectorAll<HTMLImageElement>(
     '[data-parallax]',
   )
 

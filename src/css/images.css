@@ -1,15 +1,3 @@
-/* =====================================================
-   IMAGES CONTAINER
-   ===================================================== */
-
-#image-slot {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-
-  width: 100%;
-  box-sizing: border-box;
-}
 
 /* =====================================================
    IMAGE CONTAINER
@@ -17,57 +5,80 @@
 
 .image-container {
   position: relative;
-  
-
   aspect-ratio: 3 / 4;
   overflow: hidden;
   border-radius: 24px;
-
   box-sizing: border-box;
 }
 
-/* IMAGE 1 */
+/* =====================================================
+   ABOUT ME IMAGES — 1 AND 2
+   ===================================================== */
 
 .image-container-1 {
   position: relative;
-
-  top: 105vh;    /* Move down */
+  top: 105vh;
   left: -24vw;
-
-  
-  /*transform: translate(0px, 40%);
-
-  margin-top: 30%;
-  margin-left: 20%;
-  margin-right: auto;
-*/
-
   width: min(100%, 450px);
   margin: 0 auto;
 }
 
-/* IMAGE 2 */
-
 .image-container-2 {
   position: relative;
-
   z-index: 10;
-
-  top: 110vh;    /* Move down */
+  top: 110vh;
   left: -44vw;
-
-
   width: min(100%, 500px);
   margin: 40px auto 0;
 }
 
 /* =====================================================
-   IMAGE
+   MORE ABOUT ME IMAGES — 3 AND 4
+   ===================================================== */
+
+/* Wrapper for images 3 and 4 */
+.moream-images {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* IMAGE 3 */
+
+.image-container-3 {
+  position: relative;
+  z-index: 1;
+  top: -90vh;
+
+  height: 70vh;
+  width: min(100%, 100%);
+  margin-top: 40px;
+
+  left: 0vw;
+}
+
+/* IMAGE 4 */
+
+.image-container-4 {
+  position: relative;
+  z-index: 30;
+
+  top: 180vh;
+    
+  width: min(100%, 500px);
+  margin-top: 60px;
+
+  left: 44vw;
+}
+
+/* =====================================================
+   SHARED IMAGE STYLING
    ===================================================== */
 
 .image-container img[data-parallax] {
   display: block;
-
   width: 100%;
   height: 120%;
 
@@ -83,7 +94,9 @@
    ===================================================== */
 
 .test-image,
-.test-image2 {
+.test-image2,
+.test-image3,
+.test-image4 {
   position: relative;
   top: -30px;
   left: 0;
@@ -95,27 +108,30 @@
 
 @media (max-width: 640px) {
   .image-container-1,
-  .image-container-2 {
+  .image-container-2,
+  .image-container-3,
+  .image-container-4 {
     width: min(90%, 320px);
     margin-inline: auto;
-
   }
 
-  .image-container-1{
-    top:35vh;
-    left:10vw;
+  .image-container-1 {
+    top: 35vh;
+    left: 10vw;
   }
-  
-
 
   .image-container-2 {
-    
-    left:-10vw;
-
     top: 52vh;
+    left: -10vw;
+  }
 
+  .image-container-3 {
+    left: 10vw;
+    margin-top: 40px;
+  }
+
+  .image-container-4 {
+    left: -10vw;
+    margin-top: 40px;
   }
 }
-
-
- 

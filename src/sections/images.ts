@@ -12,17 +12,34 @@ export interface ImageData {
 
 export const IMAGES: ImageData[] = [
   {
-    src: 'https://github.com/AndrewPanimdim/andrewpanimdim/blob/main/public/fitting-room.jpg?raw=true',
+    src: '/fitting-room.jpg',
     alt: 'First image',
     className: 'test-image',
     containerClass: 'image-container-1',
   },
   {
-    src: '',
+    src: '/friends.jpg',
     alt: 'Second image',
     className: 'test-image2',
     containerClass: 'image-container-2',
   },
+
+  {
+    src: '/presentation-3.jpg',
+    alt: 'third image',
+    className: 'test-image3',
+    containerClass: 'image-container-3',
+  },
+
+  {
+  src: '/ates.jpg',
+  alt: 'Fourth image',
+  className: 'test-image4',
+  containerClass: 'image-container-4',
+},
+
+
+
 ]
 
 // =========================

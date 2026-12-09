@@ -1,4 +1,7 @@
 
+import { IMAGES, createImage } from './images'
+import { initParallaxImages } from './parallax'
+
 const GITHUB_USER = 'AndrewPanimdim'
 
 interface Card {
@@ -146,7 +149,7 @@ export function setmoreaboutmeinfo(): void {
 
   rootinfo.innerHTML = `
     <p>
-      I like creating and exploring softwares, I am aspiring to persue career in Cybersecurity, Software Development and AI 
+      I like exploring and creating softwares, I am aspiring to persue career in Cybersecurity, Software Development and AI 
     </p>
   `
 }
@@ -157,7 +160,11 @@ export function setmoreaboutmesubinfo(): void {
   if (!rootinfo) throw new Error('Missing #moream-subinfo element')
 
   rootinfo.innerHTML = `
-    <p>I enjoy building softwares.</p>
+    <header class="moream-subinfo-heading">
+      <h1>
+        I enjoy building softwares.
+      </h1>
+    </header>
   `
 }
 
@@ -172,26 +179,44 @@ export function setmoreaboutme(): () => void {
 
   const base = import.meta.env.BASE_URL
 
-  root.innerHTML = CARDS.map(
-    (card) => `
-      <a
-        class="am-card am-project-link"
-        id="${card.id}"
-        href="${base}projects.html#${card.projectId}"
-        aria-label="View ${card.title} project"
-      >
-        <div class="am-media">
-          <img src="${base}gif/${card.gif}" alt="${card.title}" loading="lazy" />
-          <span class="am-view-project">more</span>
-        </div>
+  // =========================
+  // MORE ABOUT ME IMAGES
+  // =========================
 
-        <div class="am-info">
-          <h2>${card.title}</h2>
-          <ul class="am-stack"></ul>
-        </div>
-      </a>
-    `,
-  ).join('')
+  const imagesHtml = `
+    <div class="moream-images">
+      ${createImage(IMAGES[2])}
+      ${createImage(IMAGES[3])}
+    </div>
+  `
+
+  root.innerHTML = `
+    ${imagesHtml}
+
+    ${CARDS.map(
+      (card) => `
+        <a
+          class="am-card am-project-link"
+          id="${card.id}"
+          href="${base}projects.html#${card.projectId}"
+          aria-label="View ${card.title} project"
+        >
+          <div class="am-media">
+            <img src="${base}gif/${card.gif}" alt="${card.title}" loading="lazy" />
+            <span class="am-view-project">more</span>
+          </div>
+
+          <div class="am-info">
+            <h2>${card.title}</h2>
+            <ul class="am-stack"></ul>
+          </div>
+        </a>
+      `,
+    ).join('')}
+  `
+
+  // Initialize parallax for images inside #moreAM only.
+  const cleanupParallax = initParallaxImages(root)
 
   let stopped = false
 
@@ -240,6 +265,31 @@ export function setmoreaboutme(): () => void {
     },
   )
 
+    // =========================
+  // SUBINFO HEADING OBSERVER
+  // =========================
+
+  const subinfoHeading = document.querySelector<HTMLElement>(
+    '.moream-subinfo-heading',
+  )
+
+  const subinfoHeadingObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        entry.target.classList.toggle('visible', entry.isIntersecting)
+      })
+    },
+    {
+      threshold: 0,
+      rootMargin: '0px 0px 400px 0px',
+    },
+  )
+
+  if (subinfoHeading) {
+    subinfoHeadingObserver.observe(subinfoHeading)
+  }
+
+
   // Observe project cards.
   root.querySelectorAll<HTMLElement>('.am-card').forEach((card) => {
     observer.observe(card)
@@ -262,8 +312,11 @@ export function setmoreaboutme(): () => void {
   // =========================
 
   return () => {
-    stopped = true
-    observer.disconnect()
-    root.replaceChildren()
-  }
+  stopped = true
+  observer.disconnect()
+  subinfoHeadingObserver.disconnect()
+  cleanupParallax()
+  root.replaceChildren()
+}
+
 }

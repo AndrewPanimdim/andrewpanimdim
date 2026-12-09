@@ -58,14 +58,16 @@
 
 #moream-subinfo {
   position: absolute;
-  width: fit-content;
+  z-index: 10000;
+  isolation: isolate;
+
   
   
+  left: -10vw;
 
-  top: 290vh;
+  top: 145vh;
 
-  font-size: 1.2rem;
-
+  font-size: 0.4rem;
   
   z-index: 9999;
 
@@ -87,7 +89,7 @@
 
 #moreAM {
   z-index: 15;
-  top: 70vh;
+  top: 120vh;
   --am-offset: clamp(24px, 4vw, 80px);
 
   position: relative;
@@ -99,6 +101,42 @@
   box-sizing: border-box;
   margin-top: 20%;
 }
+
+.moream-subinfo-heading {
+  position: relative;
+  z-index: 10001;
+
+
+  opacity: 0;
+  transform: translateX(-860px);
+
+  transition:
+    opacity 0.25s ease-out,
+    transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+
+  will-change: opacity, transform;
+}
+
+.moream-subinfo-heading.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.moream-subinfo-heading h1 {
+  width: 100%;
+  margin: 0;
+  z-index: 9999;
+
+  color: #fcfcfc;
+
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(40px, 5vw, 140px);
+  font-weight: 800;
+
+  line-height: 0.95;
+  letter-spacing: -2px;
+}
+
 
 /* Cards */
 
