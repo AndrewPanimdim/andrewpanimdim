@@ -12,13 +12,13 @@ export interface ImageData {
 
 export const IMAGES: ImageData[] = [
   {
-    src: '',
+    src: 'https://github.com/AndrewPanimdim/andrewpanimdim/blob/main/public/fitting-room.jpg?raw=true',
     alt: 'First image',
     className: 'test-image',
     containerClass: 'image-container-1',
   },
   {
-    src: 'https://assets.vogue.com/photos/698031650fcca933a19dac99/master/w_2560%2Cc_limit/20260202_KL_GRAMMYS%252026_by%2520Greg%2520Noire_GN008185_PS-Edit.jpg',
+    src: '',
     alt: 'Second image',
     className: 'test-image2',
     containerClass: 'image-container-2',
