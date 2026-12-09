@@ -12,7 +12,7 @@ export interface ImageData {
 
 export const IMAGES: ImageData[] = [
   {
-    src: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ_m3qrupynUyECPbuWlfFs2inf2e3qePeC8CSX8-0WfL0KdNVTA5DISd4&s=10',
+    src: '',
     alt: 'First image',
     className: 'test-image',
     containerClass: 'image-container-1',

@@ -22,7 +22,6 @@ export function initsectiontwo(): void {
 
   container.innerHTML = `
   
-  SECTION TWO TOOO
   
   `
 }

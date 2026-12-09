@@ -31,7 +31,7 @@
 .image-container-1 {
   position: relative;
 
-  top: 110vh;    /* Move down */
+  top: 105vh;    /* Move down */
   left: -24vw;
 
   
@@ -53,7 +53,7 @@
 
   z-index: 10;
 
-  top: 150vh;    /* Move down */
+  top: 110vh;    /* Move down */
   left: -44vw;
 
 

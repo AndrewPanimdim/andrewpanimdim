@@ -146,7 +146,7 @@ export function setmoreaboutmeinfo(): void {
 
   rootinfo.innerHTML = `
     <p>
-      I am aspiring to persue a career in Cybersecurity, Software Development and AI, 
+      I like creating and exploring softwares, I am aspiring to persue career in Cybersecurity, Software Development and AI 
     </p>
   `
 }

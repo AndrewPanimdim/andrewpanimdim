@@ -120,7 +120,7 @@
 .aboutme-background {
   position: relative;
 
-  top: 110vh;
+  top: 100vh;
   left: -23vw;
 
   grid-column: 1;
@@ -164,7 +164,7 @@
 .aboutme-interests {
   position: relative;
 
-  top: 87vh;
+  top: 45vh;
   right: -5vw;
 
   grid-column: 2;

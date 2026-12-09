@@ -5,13 +5,30 @@
    MORE ABOUT ME HEADING
    ===================================================== */
 
+ #moream * {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+ 
+
+
 #moream-heading {
   position: relative;
-  top: 80vh;
+  top: 20vh;
   z-index: 12;
 
-  width: fit-content;
+  width: 60%;
+
+    -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+
   margin-bottom: 15vh;
+
+  pointer-events: none;
 
   transform: translateX(20vw);
   transition: transform 2s cubic-bezier(0.2, 0.8, 0.2, 1);
