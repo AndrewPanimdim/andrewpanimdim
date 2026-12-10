@@ -51,7 +51,7 @@ const CARDS: Card[] = [
     id: 'am-e',
     projectId: 'project-e',
     title: 'Appliance-Control',
-    gif: 'a.gif',
+    gif: 'appliance-control.png',
     repo: 'appliance-control',
     stack: ['Tech 1', 'Tech 2'],
   },
