@@ -12,12 +12,13 @@ import './css/sections.css'
 import './sections/terminal/terminal.css'
 import './css/images.css'
 
+import { initDeviceRedirect } from './sections/device.ts'
 
 import { initTerminal } from './sections/terminal/terminal.ts'
 
 //import { setupAboutMe } from './sections/aboutme.ts'
 //aimport { setupFloat } from './sections/float.ts'
-import { setupHello } from './sections/hello.ts'
+//import { setupHello } from './sections/hello.ts'
 
 import { footer } from './sections/footer.ts'
 import { initCurserTrack } from './sections/cursortrack.ts'
@@ -27,7 +28,7 @@ import { initScrollDelay } from './sections/scrolldelay.ts'
 
 import { setAboutMeSection } from './sections/aboutmesection.ts'
 //import { setExperienceSection } from './sections/experiencesection.ts'
-import { setmoreaboutme, setmoreaboutmeinfo, setmoreaboutmesubinfo } from './sections/moreAM.ts'//import { setupDivScrollAnimation } from './sections/backgroundanimationscroll.ts'
+import { setmoreaboutme, setmoreaboutmeinfo, setmoreaboutmesubinfo, setmoreaboutmeinfoTWO } from './sections/moreAM.ts'//import { setupDivScrollAnimation } from './sections/backgroundanimationscroll.ts'
 
 
 
@@ -91,6 +92,9 @@ app.innerHTML = `
 
         <section id="moream-infoONE"></section>
 
+        
+        <section id="moream-infoTWO">info twooo</section>
+
       </div>
 
 
@@ -126,6 +130,7 @@ app.innerHTML = `
 //setupFloat()
 //setupAboutMe()
 
+initDeviceRedirect()
 
 initsectionone()
 
@@ -139,7 +144,7 @@ initCurserTrack()
 
 
 
-setupHello()
+//setupHello()
 
 //setupGitHubprofile(); on hold muna tong github profile fetching component
 
@@ -157,6 +162,7 @@ initScrollDelay()
 setAboutMeSection()
 setmoreaboutmeinfo()
 setmoreaboutmesubinfo()
+
 const cleanupMoreAM = setmoreaboutme()
 
 //setExperienceSection()

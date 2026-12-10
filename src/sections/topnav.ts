@@ -10,7 +10,7 @@ interface NavSection {
 
 const NAV_SECTIONS: NavSection[] = [
   {
-    label: 'ABOUT',
+    label: 'Home',
     target: 'aboutMeSection',
     className: 'tn-about',
   },
@@ -20,8 +20,8 @@ const NAV_SECTIONS: NavSection[] = [
     className: 'tn-projects',
   },
   {
-    label: 'EXPERIENCE',
-    target: 'moream-infoONE',
+    label: 'CONTACTS',
+    target: 'footer',
     className: 'tn-experience',
   },
   {

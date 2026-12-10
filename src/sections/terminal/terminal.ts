@@ -482,7 +482,7 @@ export function initTerminal(): () => void {
 
       default:
         print(
-          `Permission denied: '${name}' is not an available command.`,
+          `Permission denied: '${name}'.`,
           'terminal-error'
         )
     }
@@ -597,11 +597,21 @@ export function initTerminal(): () => void {
 
   let lastScrollY = window.scrollY
 
+ 
   function handleScroll(): void {
     const currentScrollY = window.scrollY
     const scrollingDown = currentScrollY > lastScrollY
 
-    if (
+    const isAtTop = currentScrollY <= 5
+
+    // Automatically show terminal when returning to hero section.
+    if (isAtTop && !hasBeenDragged) {
+      terminal.classList.remove('terminal-hidden')
+      launcher.hidden = true
+    }
+
+    // Hide terminal when scrolling down if it has never been dragged.
+    else if (
       scrollingDown &&
       !hasBeenDragged &&
       !expanded &&
@@ -612,6 +622,7 @@ export function initTerminal(): () => void {
 
     lastScrollY = currentScrollY
   }
+
 
   window.addEventListener('scroll', handleScroll, { passive: true })
 
@@ -754,7 +765,8 @@ export function initTerminal(): () => void {
 
   updatePrompt()
 
-  print('Welcome to Andrew\'s portfolio terminal.')
+  print('Hello I\'m Andrew.')
+  print('')
   print('Type "help" to see available commands.')
   print('')
 

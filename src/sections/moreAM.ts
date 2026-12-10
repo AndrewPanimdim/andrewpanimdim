@@ -10,6 +10,7 @@ interface Card {
   title: string
   gif: string
   repo?: string
+  website?: string
   stack: string[]
 }
 
@@ -149,7 +150,7 @@ export function setmoreaboutmeinfo(): void {
 
   rootinfo.innerHTML = `
     <p>
-      I like exploring and creating softwares, I am aspiring to persue career in Cybersecurity, Software Development and AI 
+      I like exploring and creating softwares, I am aspiring to pursue a career in Cybersecurity, Software Development and AI.
     </p>
   `
 }
@@ -161,9 +162,7 @@ export function setmoreaboutmesubinfo(): void {
 
   rootinfo.innerHTML = `
     <header class="moream-subinfo-heading">
-      <h1>
-        I enjoy building softwares.
-      </h1>
+      <h1>I enjoy building softwares.</h1>
     </header>
   `
 }
@@ -171,14 +170,28 @@ export function setmoreaboutmesubinfo(): void {
 export function setmoreaboutmeinfoONE(): void {
   const rootinfo = document.querySelector<HTMLElement>('#moream-infoONE')
 
-  if (!rootinfo) throw new Error('Missing #moream-infoONE element')
+  if (!rootinfo) return
 
   rootinfo.innerHTML = `
     <header class="moream-infoONE">
-     
-      <div> my experiences mainly revolves around personal projects and school works, but i guess my most prominent is a volunteering work for an Election in BARMM.     </div>
+      <div>
+        My experiences mainly revolve around personal projects and school works, but I guess my most prominent is volunteering work for an election in BARMM.
+      </div>
+    </header>
+  `
+}
 
-      </header>
+export function setmoreaboutmeinfoTWO(): void {
+  const rootinfo = document.querySelector<HTMLElement>('#moream-infoTWO')
+
+  if (!rootinfo) return
+
+  rootinfo.innerHTML = `
+    <header class="moream-infoTWO">
+      <div>
+        <!-- Add your info TWO content here -->
+      </div>
+    </header>
   `
 }
 
@@ -187,9 +200,9 @@ export function setmoreaboutmeinfoONE(): void {
 // =========================
 
 export function setmoreaboutme(): () => void {
-
-  // Automatically initialize info ONE.
+  // Initialize optional info sections.
   setmoreaboutmeinfoONE()
+  setmoreaboutmeinfoTWO()
 
   const root = document.querySelector<HTMLElement>('#moreAM')
 
@@ -211,17 +224,25 @@ export function setmoreaboutme(): () => void {
   root.innerHTML = `
     ${imagesHtml}
 
-    ${CARDS.map(
-      (card) => `
+    ${CARDS.map((card) => {
+      const link =
+        card.website ??
+        (card.repo
+          ? `https://github.com/${GITHUB_USER}/${card.repo}`
+          : '#')
+
+      return `
         <a
           class="am-card am-project-link"
           id="${card.id}"
-          href="${base}projects.html#${card.projectId}"
-          aria-label="View ${card.title} project"
+          href="${link}"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Visit ${card.title}"
         >
           <div class="am-media">
             <img src="${base}gif/${card.gif}" alt="${card.title}" loading="lazy" />
-            <span class="am-view-project">more</span>
+            <span class="am-view-project">visit</span>
           </div>
 
           <div class="am-info">
@@ -229,8 +250,8 @@ export function setmoreaboutme(): () => void {
             <ul class="am-stack"></ul>
           </div>
         </a>
-      `,
-    ).join('')}
+      `
+    }).join('')}
   `
 
   // Initialize parallax for images inside #moreAM only.
@@ -243,9 +264,7 @@ export function setmoreaboutme(): () => void {
   // =========================
 
   for (const card of CARDS) {
-    const list = root.querySelector<HTMLElement>(
-      `#${card.id} .am-stack`,
-    )
+    const list = root.querySelector<HTMLElement>(`#${card.id} .am-stack`)
 
     if (!list) continue
 
@@ -271,10 +290,7 @@ export function setmoreaboutme(): () => void {
   const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
-        entry.target.classList.toggle(
-          'visible',
-          entry.isIntersecting,
-        )
+        entry.target.classList.toggle('visible', entry.isIntersecting)
       })
     },
     {
@@ -312,22 +328,20 @@ export function setmoreaboutme(): () => void {
     observer.observe(card)
   })
 
-  // Observe heading wrapper.
-  const heading = document.querySelector<HTMLElement>('#moream-heading')
-  if (heading) observer.observe(heading)
+  // Observe section elements.
+  const observedElements = [
+    '#moream-heading',
+    '#moream-info',
+    '#moream-subinfo',
+    '#moream-infoONE',
+    '#moream-infoTWO',
+  ]
 
-  // Observe main info.
-  const info = document.querySelector<HTMLElement>('#moream-info')
-  if (info) observer.observe(info)
+  observedElements.forEach((selector) => {
+    const element = document.querySelector<HTMLElement>(selector)
 
-  // Observe secondary info.
-    // Observe secondary info.
-  const subinfo = document.querySelector<HTMLElement>('#moream-subinfo')
-  if (subinfo) observer.observe(subinfo)
-
-  // Observe info ONE.
-  const infoONE = document.querySelector<HTMLElement>('#moream-infoONE')
-  if (infoONE) observer.observe(infoONE)
+    if (element) observer.observe(element)
+  })
 
   // =========================
   // CLEANUP

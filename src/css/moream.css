@@ -195,6 +195,55 @@
   letter-spacing: -2px;
 }
 
+/* =====================================================
+   MORE ABOUT ME INFO TWO
+   ===================================================== */
+
+#moream-infoTWO {
+  position: absolute;
+  width: 50%;
+
+  top: 180vh;
+  left: 45%;
+
+  margin-top: 8vh;
+  margin-left: 5vw;
+
+  z-index: 10000;
+
+  opacity: 0;
+  color: rgb(215, 5, 5);
+
+  transform: translateX(-200px);
+
+  transition:
+    opacity 1s ease-out,
+    transform 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+#moream-infoTWO.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.moream-infoTWO {
+  position: relative;
+  width: 100%;
+}
+
+.moream-infoTWO h1 {
+  margin: 0;
+
+  color: #fcfcfc;
+
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(40px, 5vw, 120px);
+  font-weight: 800;
+
+  line-height: 0.95;
+  letter-spacing: -2px;
+}
+
 
 /* Cards */
 
