@@ -18,7 +18,7 @@ export const IMAGES: ImageData[] = [
     containerClass: 'image-container-1',
   },
   {
-    src: '/friends.jpg',
+    src: '/fts.jpg',
     alt: 'Second image',
     className: 'test-image2',
     containerClass: 'image-container-2',
@@ -32,7 +32,7 @@ export const IMAGES: ImageData[] = [
   },
 
   {
-  src: '/ates.jpg',
+  src: '/pitiknikes.jpg',
   alt: 'Fourth image',
   className: 'test-image4',
   containerClass: 'image-container-4',

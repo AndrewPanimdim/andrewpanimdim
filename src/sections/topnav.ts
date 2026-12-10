@@ -21,7 +21,7 @@ const NAV_SECTIONS: NavSection[] = [
   },
   {
     label: 'EXPERIENCE',
-    target: 'experiencesection',
+    target: 'moream-infoONE',
     className: 'tn-experience',
   },
   {

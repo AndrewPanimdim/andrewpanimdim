@@ -21,9 +21,8 @@ import { initGithubBadge } from './sections/githubbadge.ts'
 import { initScrollDelay } from './sections/scrolldelay.ts'
 
 import { setAboutMeSection } from './sections/aboutmesection.ts'
-//import { setExperienceSection } from './sections/experiencesection.ts'
-import { setmoreaboutme, setmoreaboutmeinfo, setmoreaboutmesubinfo } from './sections/moreAM.ts' //setmoreaboutmesubinfo 
-//import { setupDivScrollAnimation } from './sections/backgroundanimationscroll.ts'
+import { setExperienceSection } from './sections/experiencesection.ts'
+import { setmoreaboutme, setmoreaboutmeinfo, setmoreaboutmesubinfo } from './sections/moreAM.ts'//import { setupDivScrollAnimation } from './sections/backgroundanimationscroll.ts'
 
 //import { setBuiltof } from './sections/builtof.ts'
 
@@ -74,15 +73,17 @@ app.innerHTML = `
 
 
 
-
-
       <div id="moream-heading">
 
         <section id="moream-info"></section>
 
         <section id="moream-subinfo"></section>
 
+        <section id="moream-infoONE"></section>
+
       </div>
+
+
 
       <section id="moreAM"></section>
 
@@ -93,9 +94,6 @@ app.innerHTML = `
       
     <div id="sectiontwo">SECTION TWO</div>
     
-
-
-
 
 
     <div id="name"></div>
@@ -144,7 +142,7 @@ setmoreaboutmeinfo()
 setmoreaboutmesubinfo()
 const cleanupMoreAM = setmoreaboutme()
 
-//setExperienceSection()
+setExperienceSection()
 //setupFlower()
 
 // =========================

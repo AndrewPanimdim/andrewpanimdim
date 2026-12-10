@@ -168,11 +168,29 @@ export function setmoreaboutmesubinfo(): void {
   `
 }
 
+export function setmoreaboutmeinfoONE(): void {
+  const rootinfo = document.querySelector<HTMLElement>('#moream-infoONE')
+
+  if (!rootinfo) throw new Error('Missing #moream-infoONE element')
+
+  rootinfo.innerHTML = `
+    <header class="moream-infoONE">
+     
+      <div> my experiences mainly revolves around personal projects and school works, but i guess my most prominent is a volunteering work.     </div>
+
+      </header>
+  `
+}
+
 // =========================
 // PROJECT CARDS
 // =========================
 
 export function setmoreaboutme(): () => void {
+
+  // Automatically initialize info ONE.
+  setmoreaboutmeinfoONE()
+
   const root = document.querySelector<HTMLElement>('#moreAM')
 
   if (!root) throw new Error('Missing #moreAM element')
@@ -265,7 +283,7 @@ export function setmoreaboutme(): () => void {
     },
   )
 
-    // =========================
+  // =========================
   // SUBINFO HEADING OBSERVER
   // =========================
 
@@ -289,7 +307,6 @@ export function setmoreaboutme(): () => void {
     subinfoHeadingObserver.observe(subinfoHeading)
   }
 
-
   // Observe project cards.
   root.querySelectorAll<HTMLElement>('.am-card').forEach((card) => {
     observer.observe(card)
@@ -304,19 +321,23 @@ export function setmoreaboutme(): () => void {
   if (info) observer.observe(info)
 
   // Observe secondary info.
+    // Observe secondary info.
   const subinfo = document.querySelector<HTMLElement>('#moream-subinfo')
   if (subinfo) observer.observe(subinfo)
+
+  // Observe info ONE.
+  const infoONE = document.querySelector<HTMLElement>('#moream-infoONE')
+  if (infoONE) observer.observe(infoONE)
 
   // =========================
   // CLEANUP
   // =========================
 
   return () => {
-  stopped = true
-  observer.disconnect()
-  subinfoHeadingObserver.disconnect()
-  cleanupParallax()
-  root.replaceChildren()
-}
-
+    stopped = true
+    observer.disconnect()
+    subinfoHeadingObserver.disconnect()
+    cleanupParallax()
+    root.replaceChildren()
+  }
 }

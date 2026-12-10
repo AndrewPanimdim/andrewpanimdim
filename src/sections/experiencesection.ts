@@ -25,7 +25,7 @@ const MY_EXPERIENCES: ExperienceCard[] = [
     title: 'ASIA PACIFIC COLLEGE - NAMFRELL BARMM FIRST PARLIAMENTARY ELECTION 2026',
     description: 'Web Development & UI/UX Team',
     detail:
-      'I was responsible for designing the whole UI of the App apk used in the election, and creating the header and footer of the official NAMFRELL-APC website.',
+      'I was responsible for designing the UI of the App apk used in the election, and creating the header and footer of the official NAMFRELL-APC website.',
     period: 'FINISHED',
 
     position: {

@@ -16,8 +16,9 @@
 
 #moream-heading {
   position: relative;
-  top: 20vh;
-  z-index: 12;
+  top: 35vh;
+  z-index: 16;
+
 
   width: 60%;
 
@@ -63,11 +64,11 @@
 
   
   
-  left: -10vw;
+  left: -20vw;
 
-  top: 145vh;
+  top: 120vh;
 
-  font-size: 0.4rem;
+  font-size: 0.5rem;
   
   z-index: 9999;
 
@@ -101,6 +102,62 @@
   box-sizing: border-box;
   margin-top: 20%;
 }
+
+
+/* =====================================================
+   MORE ABOUT ME INFO ONE
+   ===================================================== */
+
+#moream-infoONE {
+  position: absolute;
+  width: fit-content;
+
+  top: 400vh;
+
+  left: -52%;
+
+  margin-top: 8vh;
+  margin-left: 5vw;
+
+  z-index: 10000;
+
+  opacity: 0;
+
+  color: white;
+
+  width: 50%;
+
+  transform: translateX(200px);
+
+  transition:
+    opacity 1s ease-out,
+    transform 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+#moream-infoONE.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.moream-infoONE {
+  position: relative;
+  width: 100%;
+}
+
+.moream-infoONE h1 {
+  margin: 0;
+
+  color: #fcfcfc;
+
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(40px, 5vw, 120px);
+  font-weight: 800;
+
+  line-height: 0.95;
+  letter-spacing: -2px;
+}
+
+
 
 .moream-subinfo-heading {
   position: relative;
@@ -149,7 +206,7 @@
   border: 1px solid rgba(255, 255, 255, 0);
 
   opacity: 0;
-  transform: translateY(40px);
+  transform: translatex(40px);
 
   transition:
     opacity 1s ease-out,
@@ -162,7 +219,7 @@
 
 .am-card.visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: translateX(0);
   pointer-events: auto;
 }
 
@@ -181,12 +238,14 @@
 }
 
 #am-a {
-  top: 12%;
-  left: -10%;
-  width: 61%;
-  transform: translateX(-120px);
-  
+
+    top: 50%;
+  right: -10%;
+  width: 58%;
   margin-top: var(--am-offset);
+  transform: translateX(-120px);
+
+
 }
 
 #am-a.visible,
@@ -202,19 +261,23 @@
   right: -5%;
   width: 45%;
   margin-top: var(--am-offset);
-  transform: translateY(120px);
+  transform: translatex(120px);
 }
 
 #am-c {
-  top: 62%;
-  right: -10%;
-  width: 58%;
-  margin-top: var(--am-offset);
+
+
+  top: 12%;
+  left: -10%;
+  width: 61%;
   transform: translateX(120px);
+  
+  margin-top: var(--am-offset);
+
 }
 
 #am-d {
-  top: 68%;
+  top: 52%;
   left: 7%;
   width: 35%;
   margin-top: var(--am-offset);
@@ -222,8 +285,8 @@
 }
 
 #am-e {
-  top: 124%;
-  left: 60%;
+  top: 84%;
+  left: 2%;
   width: 45%;
   margin-top: var(--am-offset);
 }
@@ -331,7 +394,7 @@
   font-weight: 500;
 
   opacity: 0;
-  transform: translateY(7px);
+  transform: translateX(7px);
 
   transition:
     opacity 250ms ease,
@@ -343,7 +406,7 @@
 .am-project-link:hover .am-view-project,
 .am-project-link:focus-visible .am-view-project {
   opacity: 1;
-  transform: translateY(0);
+  transform: translatex(0);
 }
 
 /* =====================================================

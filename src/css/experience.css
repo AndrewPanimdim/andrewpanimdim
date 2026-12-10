@@ -3,8 +3,9 @@
    ===================================================== */
 
 #experiencesection {
+  z-index: 9999;
   position: relative;
-  top: auto;
+  top: 250vh;
   left: auto;
   right: auto;
   width: min(90%, 3000vw);
