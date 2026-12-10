@@ -28,7 +28,7 @@ import { initScrollDelay } from './sections/scrolldelay.ts'
 
 import { setAboutMeSection } from './sections/aboutmesection.ts'
 //import { setExperienceSection } from './sections/experiencesection.ts'
-import { setmoreaboutme, setmoreaboutmeinfo, setmoreaboutmesubinfo, setmoreaboutmeinfoTWO } from './sections/moreAM.ts'//import { setupDivScrollAnimation } from './sections/backgroundanimationscroll.ts'
+import { setmoreaboutme, setmoreaboutmeinfo, setmoreaboutmesubinfo } from './sections/moreAM.ts'//import { setupDivScrollAnimation } from './sections/backgroundanimationscroll.ts'
 
 
 

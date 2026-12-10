@@ -28,7 +28,7 @@ const directory = (children: Record<string, FSNode>): DirectoryNode => ({
 const FILE_SYSTEM: DirectoryNode = directory({
   home: directory({
     andrew: directory({
-      'about.txt': file(
+      'aboutme.txt': file(
         'Hello, I am Andrew Panimdim.\n' +
         'A Computer Science student at National University - Asia Pacific College.\n' +
         'I enjoy building and learning about software.'
@@ -36,14 +36,17 @@ const FILE_SYSTEM: DirectoryNode = directory({
 
       'skills.txt': file(
         'Programming:\n' +
-        '- TypeScript\n' +
         '- JavaScript\n' +
         '- Python\n' +
         '- HTML / CSS\n\n' +
         'Interests:\n' +
-        '- Web Development\n' +
+        '- Basketball\n' +
+        '- Coffee\n' +
+        '- Music\n' +
         '- Cybersecurity\n' +
-        '- Artificial Intelligence'
+        '- Artificial Intelligence\n' +
+        '- Web Development '
+        
       ),
 
       'contact.txt': file(
@@ -52,23 +55,38 @@ const FILE_SYSTEM: DirectoryNode = directory({
       ),
 
       projects: directory({
-        'portfolio.txt': file(
-          'Personal Portfolio\n\n' +
-          'A website built to experiment with web technologies.\n' +
-          'Stack: TypeScript, Vite, HTML, CSS.'
+        'websitepractice.txt': file(
+          'Websitepractice\n\n' +
+          'A little website practice built to experiment and learn JavaScript, CSS/HTML .\n' +
+          'Stack: TypeScript, Vite, HTML, CSS. \n' +
+          '\nRepository: AndrewPanimdim/practicewebsite'
         ),
 
         'nroute.txt': file(
           'NRoute\n\n' +
-          'A data structures and algorithms project.\n' +
-          'Repository: AndrewPanimdim/nroute'
+          'A data structures and algorithms project that uses 3 algorithm to find the best path to a sequence of stops, mainly focusing on the application of pathfinding algorithms\n' +
+          
+          '\nStack:  Backend: Python (Flask, Flask-CORS) Frontend: HTML, CSS, JavaScript (Leaflet.js for maps) Routing/Geocoding: OSRM (router.project-osrm.org), Nominatim (OpenStreetMap) Deployment: Render (render.yaml) \n' +
+          '\nRepository: AndrewPanimdim/nroute'
+
         ),
 
         'asl-reader.txt': file(
           'ASL Reader\n\n' +
-          'An experimental sign language recognition project.\n' +
-          'Stack: Python and Machine Learning.'
+          'A little experiment sign language recognition project that uses hand landmarks.\n' +
+          '\nStack: Python and Machine Learning.' +
+          '\nRepository: AndrewPanimdim/mini-ASL-reader-ML-'
+
+        ),
+
+        'Chat-Cache.txt': file(
+          'Chat-cache\n\n' +
+          'A little experiment inspired from omegle.\n' +
+          '\nStack: JavaScript, CSS/HTML.' +
+          '\nRepository: AndrewPanimdim/chat-cache'
+
         )
+
       })
     })
   })

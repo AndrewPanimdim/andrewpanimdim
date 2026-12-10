@@ -32,7 +32,7 @@ export const IMAGES: ImageData[] = [
   },
 
   {
-  src: '/fit.jpg',
+  src: '/barmm.jpg',
   alt: 'Fourth image',
   className: 'test-image4',
   containerClass: 'image-container-4',
