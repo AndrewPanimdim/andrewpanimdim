@@ -1,0 +1,317 @@
+
+/* =====================================================
+   PORTFOLIO TERMINAL
+   ===================================================== */
+
+#portfolio-terminal {
+  position: fixed;
+  top: 20%;
+  left: 50%;
+  right: auto;
+  bottom: auto;
+
+  transform: translateX(-50%);
+
+  width: min(520px, calc(100vw - 30px));
+  height: 360px;
+
+  display: flex;
+  flex-direction: column;
+
+  z-index: 9999;
+  overflow: hidden;
+
+  color: #e5e5e5;
+  background: #111111;
+
+  border: 1px solid #383838;
+  border-radius: 10px;
+
+  font-family: 'Consolas', 'Courier New', monospace;
+  font-size: 13px;
+
+  box-shadow: 0 12px 45px rgba(0, 0, 0, 0.35);
+
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease,
+    width 0.25s ease,
+    height 0.25s ease;
+}
+
+/* =====================================================
+   HEADER
+   ===================================================== */
+
+.terminal-header {
+  min-height: 38px;
+  padding: 0 12px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  background: #1d1d1d;
+  border-bottom: 1px solid #383838;
+
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+
+.terminal-header:active {
+  cursor: grabbing;
+}
+
+.terminal-title {
+  min-width: 0;
+
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  color: #bdbdbd;
+  font-size: 12px;
+}
+
+.terminal-title span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.terminal-indicator {
+  flex: 0 0 auto;
+
+  width: 9px;
+  height: 9px;
+
+  border-radius: 50%;
+  background: #39c96b;
+}
+
+.terminal-controls {
+  flex: 0 0 auto;
+
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.terminal-controls button {
+  width: 22px;
+  height: 22px;
+
+  padding: 0;
+
+  color: #aaa;
+  background: transparent;
+  border: none;
+
+  font: inherit;
+  font-size: 18px;
+  line-height: 1;
+
+  cursor: pointer;
+  touch-action: auto;
+}
+
+.terminal-controls button:hover {
+  color: white;
+}
+
+/* =====================================================
+   TERMINAL BODY
+   ===================================================== */
+
+.terminal-body {
+  flex: 1;
+  min-height: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  padding: 13px;
+
+  overflow-y: auto;
+
+  background: #111111;
+  cursor: text;
+}
+
+.terminal-output {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+
+  line-height: 1.5;
+}
+
+.terminal-line {
+  color: #d4d4d4;
+}
+
+.terminal-command {
+  color: #ffffff;
+}
+
+.terminal-directory {
+  color: #67b7ff;
+  font-weight: 600;
+}
+
+.terminal-file {
+  color: #d4d4d4;
+}
+
+.terminal-error {
+  color: #ff7777;
+}
+
+/* =====================================================
+   INPUT
+   ===================================================== */
+
+.terminal-input-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  width: 100%;
+  margin-top: 10px;
+}
+
+.terminal-prompt {
+  flex-shrink: 0;
+
+  color: #65d98a;
+  white-space: nowrap;
+}
+
+.terminal-input {
+  flex: 1;
+  min-width: 0;
+
+  padding: 0;
+
+  color: #ffffff;
+  background: transparent;
+
+  border: none;
+  outline: none;
+
+  font: inherit;
+  caret-color: #65d98a;
+
+  pointer-events: auto;
+  user-select: text;
+}
+
+/* =====================================================
+   HIDDEN / CLOSED
+   ===================================================== */
+
+#portfolio-terminal.terminal-hidden {
+  opacity: 0;
+  pointer-events: none;
+
+  transform: translate(-50%, -12px);
+}
+
+/* =====================================================
+   EXPANDED
+   ===================================================== */
+
+#portfolio-terminal.expanded {
+  top: 12px;
+  left: 12px;
+
+  right: auto;
+  bottom: auto;
+
+  width: calc(100vw - 24px);
+  height: calc(100vh - 24px);
+
+  max-width: none;
+  max-height: none;
+
+  transform: none;
+
+  border-radius: 10px;
+}
+
+/* =====================================================
+   REOPEN LAUNCHER
+   ===================================================== */
+
+.terminal-launcher {
+  position: fixed;
+  top: 24px;
+  left: 5%;
+
+  transform: translateX(-50%);
+
+  z-index: 9998;
+
+  padding: 9px 16px;
+
+  color: #65d98a;
+  background: #111111;
+
+  border: 1px solid #383838;
+  border-radius: 7px;
+
+  font-family: 'Consolas', 'Courier New', monospace;
+  font-size: 13px;
+
+  cursor: pointer;
+
+  transition: background 0.2s ease;
+}
+
+.terminal-launcher:hover {
+  background: #222222;
+}
+
+.terminal-launcher[hidden] {
+  display: none;
+}
+
+/* =====================================================
+   SCROLLBAR
+   ===================================================== */
+
+.terminal-body::-webkit-scrollbar {
+  width: 5px;
+}
+
+.terminal-body::-webkit-scrollbar-thumb {
+  background: #444444;
+  border-radius: 10px;
+}
+
+/* =====================================================
+   RESPONSIVE
+   ===================================================== */
+
+@media (max-width: 600px) {
+  #portfolio-terminal {
+    width: calc(100vw - 20px);
+    height: 320px;
+  }
+
+  #portfolio-terminal.expanded {
+    top: 8px;
+    left: 8px;
+
+    width: calc(100vw - 16px);
+    height: calc(100dvh - 16px);
+  }
+
+  .terminal-launcher {
+    top: 16px;
+  }
+}

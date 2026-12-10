@@ -1,12 +1,11 @@
 
 #hello {
   position: absolute;
-  top: 2%;
+  top: 30vh;
   left: 3%;
-  font-size: clamp(5rem, 9vw, 10.7rem);
+  font-size: clamp(1.2rem, 1vw, 10.7rem);
   font-family: "bungee", sans-serif;
-
-  color: black;
+  color:rgb(255, 255, 255);
   /*League Gothic*/
 
   opacity: 0;

@@ -99,38 +99,38 @@ export function initGithubBadge(): () => void {
 
   const updateBadgeColor = () => {
     const rect = badge.getBoundingClientRect()
-
     const x = rect.left + rect.width / 2
     const y = rect.top + rect.height / 2
 
+    const previousPointerEvents = badge.style.pointerEvents
     badge.style.pointerEvents = 'none'
 
-    let element = document.elementFromPoint(x, y)
+    const elements = document.elementsFromPoint(x, y)
 
-    badge.style.pointerEvents = ''
+    badge.style.pointerEvents = previousPointerEvents
 
     let backgroundColor = ''
 
-    // Find the nearest solid background
-    while (element && element !== document.documentElement) {
-      const style = getComputedStyle(element)
-      const background = style.backgroundColor
+    for (const target of elements) {
+      if (target === badge || badge.contains(target)) continue
 
-      const rgba = background.match(/[\d.]+/g)?.map(Number)
+      let element: HTMLElement | null = target as HTMLElement
 
-      if (rgba && rgba.length >= 3) {
-        const alpha = rgba[3] ?? 1
+      while (element && element !== document.documentElement) {
+        const background = getComputedStyle(element).backgroundColor
+        const rgba = background.match(/[\d.]+/g)?.map(Number)
 
-        if (alpha > 0.95) {
+        if (rgba && rgba.length >= 3 && (rgba[3] ?? 1) > 0.95) {
           backgroundColor = background
           break
         }
+
+        element = element.parentElement
       }
 
-      element = element.parentElement
+      if (backgroundColor) break
     }
 
-    // Fallback
     if (!backgroundColor) {
       backgroundColor = getComputedStyle(document.body).backgroundColor
     }
@@ -140,38 +140,25 @@ export function initGithubBadge(): () => void {
     if (!rgb || rgb.length < 3) return
 
     const [r, g, b] = rgb
-
     const brightness = (r * 299 + g * 587 + b * 114) / 1000
 
-    const textColor = brightness < 128 ? '#ffffff' : '#000000'
-
-    badge.style.setProperty('--gh-text-color', textColor)
+    badge.style.setProperty(
+      '--gh-text-color',
+      brightness > 128 ? '#000000' : '#ffffff',
+    )
   }
 
-  // ---- SHOW ON SCROLL UP, HIDE ON SCROLL DOWN ----
-
-  let lastScrollY = window.scrollY
+  // ---- SHOW ONLY AT TOP OF PAGE ----
 
   const sync = () => {
-    const currentScrollY = window.scrollY
-    const scrollingUp = currentScrollY < lastScrollY
-
-    badge.classList.toggle(
-      'is-hidden',
-      currentScrollY > TOP_ZONE && !scrollingUp,
-    )
-
-    lastScrollY = currentScrollY
-
+    badge.classList.toggle('is-hidden', window.scrollY > TOP_ZONE)
     updateBadgeColor()
   }
 
   window.addEventListener('scroll', sync, { passive: true })
   window.addEventListener('resize', updateBadgeColor)
 
-  let frame = requestAnimationFrame(() => {
-    frame = requestAnimationFrame(sync)
-  })
+  let frame = requestAnimationFrame(sync)
 
   updateBadgeColor()
 

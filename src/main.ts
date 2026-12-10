@@ -8,21 +8,29 @@ import './css/home.css'
 
 import './css/sections.css'
 
+
+import './sections/terminal/terminal.css'
 import './css/images.css'
+
+
+import { initTerminal } from './sections/terminal/terminal.ts'
 
 //import { setupAboutMe } from './sections/aboutme.ts'
 //aimport { setupFloat } from './sections/float.ts'
-//import { setupHello } from './hello.ts'
+import { setupHello } from './sections/hello.ts'
 
-
+import { footer } from './sections/footer.ts'
 import { initCurserTrack } from './sections/cursortrack.ts'
 import { initTopNav } from './sections/topnav'
 import { initGithubBadge } from './sections/githubbadge.ts'
 import { initScrollDelay } from './sections/scrolldelay.ts'
 
 import { setAboutMeSection } from './sections/aboutmesection.ts'
-import { setExperienceSection } from './sections/experiencesection.ts'
+//import { setExperienceSection } from './sections/experiencesection.ts'
 import { setmoreaboutme, setmoreaboutmeinfo, setmoreaboutmesubinfo } from './sections/moreAM.ts'//import { setupDivScrollAnimation } from './sections/backgroundanimationscroll.ts'
+
+
+
 
 //import { setBuiltof } from './sections/builtof.ts'
 
@@ -49,6 +57,8 @@ if (!app) {
 
 app.innerHTML = `
   <main>
+
+    <div id="hello">hello world</div>
 
     <div id="sectionone"></div>
 
@@ -101,7 +111,11 @@ app.innerHTML = `
     <div id="float" class="liquid-glass">float</div>
 
 
-    <div id="weight">weight</div>
+
+    
+
+    <div id="footer"> foterrrerere</div>
+
   </main>
 `
 
@@ -115,14 +129,17 @@ app.innerHTML = `
 
 initsectionone()
 
+
 initsectiontwo()
 
+
+const cleanupTerminal = initTerminal()
 
 initCurserTrack()
 
 
 
-//setupHello()
+setupHello()
 
 //setupGitHubprofile(); on hold muna tong github profile fetching component
 
@@ -142,7 +159,7 @@ setmoreaboutmeinfo()
 setmoreaboutmesubinfo()
 const cleanupMoreAM = setmoreaboutme()
 
-setExperienceSection()
+//setExperienceSection()
 //setupFlower()
 
 // =========================
@@ -159,6 +176,7 @@ initGithubBadge()
 
 //setBuiltof()
 
+footer()
 
 // =========================
 // VITE HOT MODULE REPLACEMENT
@@ -168,5 +186,6 @@ if (import.meta.hot) {
   import.meta.hot.dispose(() => {
     cleanupTopNav()
     cleanupMoreAM()
+    cleanupTerminal()
   })
 }

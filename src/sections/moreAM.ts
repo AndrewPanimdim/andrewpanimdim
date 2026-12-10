@@ -176,7 +176,7 @@ export function setmoreaboutmeinfoONE(): void {
   rootinfo.innerHTML = `
     <header class="moream-infoONE">
      
-      <div> my experiences mainly revolves around personal projects and school works, but i guess my most prominent is a volunteering work.     </div>
+      <div> my experiences mainly revolves around personal projects and school works, but i guess my most prominent is a volunteering work for an Election in BARMM.     </div>
 
       </header>
   `

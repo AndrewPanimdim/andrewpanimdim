@@ -12,6 +12,31 @@
 
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
 
+
+#footer {
+  position: absolute;
+  color: rgb(255, 255, 255);
+  top: 150%;
+  background-color: rgba(255, 158, 158, 0.722);
+
+  height: 40vh;
+  width: 90vw;
+
+    
+    border-top-right-radius: 100px;
+
+    border-top-left-radius: 100px;
+  
+    animation: enter linear;
+
+    animation-timeline:view();
+
+    animation-range: entry 0% cover 50%;
+
+
+}
+
+
 * {
 
   margin: 0;
@@ -497,12 +522,7 @@ main {
 
    ========================= */
 
-#weight {
 
-  position: absolute;
-
-  top: 160%;
-}
 
 .liquid-glass {
 
