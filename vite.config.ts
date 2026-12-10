@@ -12,9 +12,7 @@ export default defineConfig(({ mode }) => {
       rollupOptions: {
         // every HTML page of the site is listed here
         input: {
-          main: 'index.html',
-          projects: 'projects.html',
-          docs: 'docs.html',
+          main: 'index.html'
         },
       },
     },

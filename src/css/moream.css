@@ -113,7 +113,7 @@
   position: absolute;
   width: fit-content;
 
-  top: 390vh;
+  top: 375vh;
 
   left: -52%;
 
@@ -335,10 +335,11 @@
 }
 
 #am-e {
-  top: 90%;
-  left: -5%;
-  width: 45%;
+  top: 89%;
+  left: -10%;
+  width: 30%;
   margin-top: var(--am-offset);
+  display: none;
 }
 
 /* Card info */

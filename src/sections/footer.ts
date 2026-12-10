@@ -9,8 +9,7 @@ export function footer(): () => void {
       <div class="footer-main">
         <h1 class="footer-heading">Let's build something meaningful.</h1>
         <p>
-          Thanks for exploring my portfolio. I'm always learning,
-          experimenting, and creating things that interest me.
+          | Makati Philippines
         </p>
       </div>
 
