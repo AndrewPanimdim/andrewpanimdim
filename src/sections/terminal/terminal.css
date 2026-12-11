@@ -6,11 +6,11 @@
 #portfolio-terminal {
   position: fixed;
   top: 20%;
-  left: 50%;
+  left: 60%;
   right: auto;
   bottom: auto;
 
-  transform: translateX(-50%);
+
 
   width: min(520px, calc(100vw - 30px));
   height: 360px;
@@ -315,3 +315,6 @@
     top: 16px;
   }
 }
+
+
+

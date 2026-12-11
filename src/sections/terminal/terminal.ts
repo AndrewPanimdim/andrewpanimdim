@@ -326,8 +326,8 @@ export function initTerminal(): () => void {
     expanded = false
     previousBounds = null
 
-    terminal.style.left = '50%'
-    terminal.style.top = '64px'
+    terminal.style.left = '75%'
+    terminal.style.top = '20%'
     terminal.style.right = 'auto'
     terminal.style.bottom = 'auto'
     terminal.style.width = ''
@@ -335,7 +335,7 @@ export function initTerminal(): () => void {
     terminal.style.transform = 'translateX(-50%)'
 
     expandButton.textContent = '□'
-    expandButton.setAttribute('aria-label', 'Maximize')
+    expandButton.setAttribute('aria-label', 'Mximize')
     expandButton.title = 'Maximize'
   }
 

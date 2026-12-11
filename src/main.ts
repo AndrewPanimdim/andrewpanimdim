@@ -16,9 +16,9 @@ import { initDeviceRedirect } from './sections/device.ts'
 
 import { initTerminal } from './sections/terminal/terminal.ts'
 
-//import { setupAboutMe } from './sections/aboutme.ts'
+import { setupAboutMe } from './sections/aboutme.ts'
 //aimport { setupFloat } from './sections/float.ts'
-//import { setupHello } from './sections/hello.ts'
+import { setupHello } from './sections/hello.ts'
 
 import { footer } from './sections/footer.ts'
 import { initCurserTrack } from './sections/cursortrack.ts'
@@ -128,7 +128,7 @@ app.innerHTML = `
 // =========================
 
 //setupFloat()
-//setupAboutMe()
+setupAboutMe()
 
 initDeviceRedirect()
 
@@ -144,7 +144,7 @@ initCurserTrack()
 
 
 
-//setupHello()
+setupHello()
 
 //setupGitHubprofile(); on hold muna tong github profile fetching component
 

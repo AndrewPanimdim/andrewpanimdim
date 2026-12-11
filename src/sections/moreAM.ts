@@ -21,6 +21,7 @@ const CARDS: Card[] = [
     title: 'first year college practice',
     gif: 'a.gif',
     repo: 'practiceportfolio',
+    website:'https://andrewspracticewebsite.vercel.app/',
     stack: ['TypeScript', 'Vite', 'FastAPI'],
   },
   {
@@ -29,6 +30,7 @@ const CARDS: Card[] = [
     title: 'grade 12 practice',
     gif: 'b.gif',
     repo: 'portfolio2',
+    website: 'https://andrewpanimdim.github.io/portfolio2/Main/',
     stack: ['Tech 1', 'Tech 2'],
   },
   {

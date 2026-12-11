@@ -2,8 +2,8 @@
 #hello {
   position: absolute;
   top: 30vh;
-  left: 3%;
-  font-size: clamp(1.2rem, 1vw, 10.7rem);
+  left: 7%;
+  font-size: clamp(5.2rem, 1vw, 10.7rem);
   font-family: "bungee", sans-serif;
   color:rgb(255, 255, 255);
   /*League Gothic*/
@@ -32,7 +32,8 @@
 
   position: absolute;
 
-  top: 9%;
+  top: 48vh;
+  left: 9%;
 
 
   font-size: clamp(1.2rem, 0.1vw, 1.8rem);
