@@ -12,27 +12,27 @@ export interface ImageData {
 
 export const IMAGES: ImageData[] = [
   {
-    src: '/fitting-room.jpg',
+    src: '/public/fitting-room.jpg',
     alt: 'First image',
     className: 'test-image',
     containerClass: 'image-container-1',
   },
   {
-    src: '/fts.jpg',
+    src: '/public/fts.jpg',
     alt: 'Second image',
     className: 'test-image2',
     containerClass: 'image-container-2',
   },
 
   {
-    src: '/presentation-3.jpg',
+    src: '/public/presentation-3.jpg',
     alt: 'third image',
     className: 'test-image3',
     containerClass: 'image-container-3',
   },
 
   {
-  src: '/barmm.jpg',
+  src: '/public/barmm.jpg',
   alt: 'Fourth image',
   className: 'test-image4',
   containerClass: 'image-container-4',
