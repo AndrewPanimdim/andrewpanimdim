@@ -10,37 +10,37 @@ export interface ImageData {
   containerClass: string
 }
 
+
+
+
+
 export const IMAGES: ImageData[] = [
   {
-    src: '/public/fitting-room.jpg',
+    src: `${import.meta.env.BASE_URL}fitting-room.jpg`,
     alt: 'First image',
     className: 'test-image',
     containerClass: 'image-container-1',
   },
   {
-    src: '/public/fts.jpg',
+    src: `${import.meta.env.BASE_URL}fts.jpg`,
     alt: 'Second image',
     className: 'test-image2',
     containerClass: 'image-container-2',
   },
-
   {
-    src: '/public/presentation-3.jpg',
-    alt: 'third image',
+    src: `${import.meta.env.BASE_URL}presentation-3.jpg`,
+    alt: 'Third image',
     className: 'test-image3',
     containerClass: 'image-container-3',
   },
-
   {
-  src: '/public/barmm.jpg',
-  alt: 'Fourth image',
-  className: 'test-image4',
-  containerClass: 'image-container-4',
-},
-
-
-
+    src: `${import.meta.env.BASE_URL}barmm.jpg`,
+    alt: 'Fourth image',
+    className: 'test-image4',
+    containerClass: 'image-container-4',
+  },
 ]
+
 
 // =========================
 // IMAGE HTML GENERATOR
